@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan &amp; SAS Ganjil IPAS Kelas 5 — SD Terpadu Al-Fikri</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0f172a;
+      --blue: #1d4ed8;
+      --blue-dark: #1e3a8a;
+      --blue-soft: #eff6ff;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --purple: #6d28d9;
+      --purple-soft: #f5f3ff;
+      --crimson: #991b1b;
+      --crimson-soft: #fef2f2;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --slate: #475569;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--navy);
+      line-height: 1.65;
+      font-size: 15.5px;
+    }
+
+    /* Progress Bar */
+    #top-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: rgba(15, 23, 42, 0.08);
+      z-index: 1000;
+    }
+    #top-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #10b981, #3b82f6, #8b5cf6);
+      transition: width 0.25s ease;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #0f766e 100%);
+      color: #fff;
+      padding: 2.2rem 1rem 1.8rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.12) 1px, transparent 1px);
+      background-size: 22px 22px;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .school-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 0.28rem 0.95rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.7rem;
+    }
+    .hero h1 {
+      font-size: clamp(1.35rem, 3.5vw, 2.05rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 0.35rem;
+    }
+    .hero p {
+      font-size: 0.95rem;
+      color: #dbeafe;
+      max-width: 840px;
+      margin: 0 auto;
+    }
+    .meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.55rem;
+      margin-top: 1.15rem;
+    }
+    .chip {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 8px;
+      padding: 0.32rem 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    /* Sticky Nav */
+    .nav-wrap {
+      position: sticky;
+      top: 4px;
+      z-index: 900;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.6rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--slate);
+      padding: 0.38rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.81rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .tab-btn:hover { border-color: var(--blue); color: var(--blue); }
+    .tab-btn.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(29, 78, 216, 0.25);
+    }
+    .status-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--slate);
+    }
+    .timer-box {
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      padding: 0.3rem 0.65rem;
+      border-radius: 8px;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .mini-btn {
+      border: none;
+      background: rgba(29, 78, 216, 0.12);
+      color: var(--blue-dark);
+      padding: 0.18rem 0.45rem;
+      border-radius: 5px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mini-btn:hover { background: rgba(29, 78, 216, 0.22); }
+
+    /* Container */
+    .container {
+      max-width: 1020px;
+      margin: 1.4rem auto 3rem;
+      padding: 0 1rem;
+    }
+
+    /* Student Identity & Controls */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.25rem 1.35rem;
+      margin-bottom: 1.25rem;
+    }
+    .identity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 0.9rem;
+    }
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.3rem;
+    }
+    .field input {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .field input:focus { border-color: var(--blue); }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--border);
+    }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.58rem 1.1rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.12s, box-shadow 0.18s, background 0.18s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--blue); color: #fff; box-shadow: 0 3px 10px rgba(29, 78, 216, 0.24); }
+    .btn-primary:hover { background: var(--blue-dark); }
+    .btn-emerald { background: var(--teal); color: #fff; }
+    .btn-emerald:hover { background: #115e59; }
+    .btn-outline { background: #fff; color: var(--slate); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--slate); background: #f8fafc; }
+    .btn-danger-outline { background: #fff; color: var(--red); border-color: #fecaca; }
+    .btn-danger-outline:hover { background: var(--red-soft); }
+
+    /* Score Summary */
+    #score-panel {
+      display: none;
+      background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+      border: 2px solid #6ee7b7;
+      border-radius: var(--radius);
+      padding: 1.3rem;
+      margin-bottom: 1.4rem;
+    }
+    #score-panel.visible { display: block; }
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.8rem;
+      margin-top: 0.85rem;
+    }
+    .score-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 0.85rem;
+      text-align: center;
+    }
+    .score-val {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+      line-height: 1.2;
+    }
+    .score-lbl { font-size: 0.8rem; color: var(--muted); font-weight: 600; margin-top: 0.2rem; }
+
+    /* Section Header */
+    .section-head {
+      border-radius: var(--radius);
+      padding: 1.05rem 1.3rem;
+      color: #fff;
+      margin: 1.6rem 0 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .section-head h2 { font-size: 1.15rem; font-weight: 800; }
+    .section-head p { font-size: 0.86rem; opacity: 0.92; width: 100%; }
+    .bg-pg { background: linear-gradient(135deg, #1e3a8a, #2563eb); }
+    .bg-isian { background: linear-gradient(135deg, #115e59, #0d9488); }
+    .bg-esai { background: linear-gradient(135deg, #92400e, #d97706); }
+    .bg-akm { background: linear-gradient(135deg, #5b21b6, #7c3aed); }
+    .bg-hots { background: linear-gradient(135deg, #7f1d1d, #dc2626); }
+    .bg-kisi { background: linear-gradient(135deg, #0f172a, #334155); }
+
+    /* Question Cards */
+    .q-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.3rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      transition: border-color 0.2s;
+    }
+    .q-card.is-correct { border-color: #10b981; background: #fcfffd; }
+    .q-card.is-wrong { border-color: #f87171; background: #fffafa; }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.6rem;
+    }
+    .q-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 28px;
+      padding: 0 0.55rem;
+      border-radius: 8px;
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      font-weight: 800;
+      font-size: 0.84rem;
+    }
+    .badge-bab {
+      background: #f1f5f9;
+      color: var(--slate);
+      padding: 0.16rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .badge-hots {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      padding: 0.14rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .badge-akm {
+      background: #f5f3ff;
+      color: #6d28d9;
+      border: 1px solid #ddd6fe;
+      padding: 0.14rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .q-text {
+      font-size: 0.98rem;
+      color: var(--navy);
+      margin-bottom: 0.85rem;
+      white-space: pre-line;
+    }
+
+    /* Stimulus & Diagrams */
+    .stimulus-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid var(--blue);
+      border-radius: 10px;
+      padding: 0.95rem 1.05rem;
+      margin-bottom: 0.9rem;
+      font-size: 0.93rem;
+    }
+    .stimulus-box.purple { border-left-color: var(--purple); background: #faf5ff; }
+    .stimulus-box.crimson { border-left-color: var(--crimson); background: #fff5f5; }
+    .stimulus-box p + p { margin-top: 0.55rem; }
+    .stimulus-source {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-style: italic;
+      margin-top: 0.6rem;
+    }
+
+    .svg-wrap {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.75rem;
+      margin-bottom: 0.95rem;
+      overflow-x: auto;
+      text-align: center;
+    }
+    .svg-wrap svg { max-width: 100%; height: auto; display: inline-block; }
+
+    .infografik-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 0.6rem;
+      margin: 0.8rem 0 1rem;
+    }
+    .info-stat {
+      background: linear-gradient(145deg, #ffffff, #f5f3ff);
+      border: 1px solid #ddd6fe;
+      border-radius: 10px;
+      padding: 0.65rem 0.8rem;
+    }
+    .info-stat-lbl { font-size: 0.73rem; font-weight: 700; color: var(--purple); text-transform: uppercase; }
+    .info-stat-val { font-size: 0.92rem; font-weight: 700; color: var(--navy); margin-top: 0.15rem; }
+
+    /* PG Options */
+    .options-list { display: grid; gap: 0.5rem; }
+    .opt-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.65rem 0.85rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: #fff;
+    }
+    .opt-label:hover { border-color: #93c5fd; background: #f8fbff; }
+    .opt-label input { margin-top: 0.25rem; accent-color: var(--blue); cursor: pointer; }
+    .opt-label.selected { border-color: var(--blue); background: var(--blue-soft); }
+    .opt-label.correct-opt { border-color: var(--green); background: var(--green-soft); font-weight: 600; }
+    .opt-label.wrong-opt { border-color: var(--red); background: var(--red-soft); }
+    .opt-key { font-weight: 800; color: var(--blue-dark); min-width: 22px; }
+
+    /* Isian & Textarea */
+    .isian-input {
+      width: 100%;
+      max-width: 440px;
+      padding: 0.6rem 0.85rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+    }
+    .isian-input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12); }
+
+    .essay-area {
+      width: 100%;
+      min-height: 92px;
+      padding: 0.7rem 0.85rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.93rem;
+      font-family: inherit;
+      resize: vertical;
+      outline: none;
+    }
+    .essay-area:focus { border-color: var(--blue); }
+
+    /* AKM Tables */
+    .akm-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.4rem;
+      font-size: 0.92rem;
+    }
+    .akm-table th, .akm-table td {
+      border: 1px solid #cbd5e1;
+      padding: 0.6rem 0.75rem;
+      text-align: left;
+      vertical-align: middle;
+    }
+    .akm-table th {
+      background: #ede9fe;
+      color: #4c1d95;
+      font-weight: 700;
+    }
+    .akm-table td.center, .akm-table th.center { text-align: center; width: 85px; }
+    .match-select {
+      width: 100%;
+      padding: 0.48rem 0.6rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      background: #fff;
+    }
+
+    /* Feedback Box */
+    .feedback {
+      display: none;
+      margin-top: 0.85rem;
+      padding: 0.78rem 0.95rem;
+      border-radius: 10px;
+      font-size: 0.89rem;
+      line-height: 1.55;
+    }
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--green-soft); border: 1px solid #6ee7b7; color: #065f46; }
+    .feedback.bad { background: var(--red-soft); border: 1px solid #fca5a5; color: #991b1b; }
+    .feedback.guide { background: #fffbeb; border: 1px solid #fcd34d; color: #78350f; }
+
+    /* HOTS Subquestions */
+    .sub-q {
+      margin-top: 0.9rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--border);
+    }
+    .sub-q-title { font-weight: 700; margin-bottom: 0.45rem; color: var(--navy); }
+
+    /* Kisi-kisi Table */
+    .kisi-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background: #fff;
+    }
+    .kisi-table th, .kisi-table td {
+      border: 1px solid #cbd5e1;
+      padding: 0.6rem 0.75rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    .kisi-table th { background: #0f172a; color: #fff; }
+    .kisi-table tr:nth-child(even) td { background: #f8fafc; }
+
+    .hidden { display: none !important; }
+
+    /* Teacher Lock */
+    .lock-box {
+      text-align: center;
+      padding: 2.2rem 1rem;
+      background: #fff;
+      border: 2px dashed #cbd5e1;
+      border-radius: var(--radius);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem 2.5rem;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    @media print {
+      #top-progress, .nav-wrap, .action-row, .btn, .mini-btn, #score-panel, .lock-box { display: none !important; }
+      body { background: #fff; font-size: 11pt; }
+      .hero { background: #fff !important; color: #000 !important; border-bottom: 2px solid #000; padding: 0.8rem 0; }
+      .hero p, .school-pill, .chip { color: #000 !important; border-color: #999 !important; }
+      .section-head { background: #e2e8f0 !important; color: #000 !important; border: 1px solid #000; break-after: avoid; }
+      .q-card, .stimulus-box { break-inside: avoid; box-shadow: none; }
+      .view-section { display: block !important; }
+      #tab-kisi { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="top-progress"><div id="top-progress-fill"></div></div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="school-pill">Sekolah Dasar (SD) Terpadu Al-Fikri Ngabang • Kab. Landak</div>
+      <h1>Sumatif Akhir Semester (SAS) Ganjil — IPAS Kelas V</h1>
+      <p>Latihan soal interaktif berbasis Kisi-Kisi SAS Ganjil TP 2026/2027 &amp; Buku Erlangga Sprint IPAS Kelas V (Bab 1–4).</p>
+      <div class="meta-chips">
+        <span class="chip">📘 30 Pilihan Ganda</span>
+        <span class="chip">✍️ 10 Isian Singkat</span>
+        <span class="chip">📝 5 Esai</span>
+        <span class="chip">🧠 4 Stimulus AKM (12 Butir)</span>
+        <span class="chip">🚀 5 Kasus HOTS</span>
+        <span class="chip">⏱️ 60 Menit</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-wrap">
+    <div class="nav-inner">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="all">Semua Soal</button>
+        <button class="tab-btn" data-tab="pg">I. PG (30)</button>
+        <button class="tab-btn" data-tab="isian">II. Isian (10)</button>
+        <button class="tab-btn" data-tab="esai">III. Esai (5)</button>
+        <button class="tab-btn" data-tab="akm">IV. AKM (12)</button>
+        <button class="tab-btn" data-tab="hots">V. HOTS (5)</button>
+        <button class="tab-btn" data-tab="kisi">📋 Kisi-Kisi &amp; Kunci</button>
+      </div>
+      <div class="status-bar">
+        <span id="progress-label">Terjawab: 0 / 52</span>
+        <div class="timer-box">
+          <span id="timer-display">60:00</span>
+          <button class="mini-btn" id="timer-toggle" title="Mulai / Jeda Timer">Mulai</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Identitas & Tombol Aksi -->
+    <section class="card" id="identity-card">
+      <div class="identity-grid">
+        <div class="field">
+          <label for="student-name">Nama Lengkap Siswa</label>
+          <input type="text" id="student-name" placeholder="Tulis nama lengkapmu..." />
+        </div>
+        <div class="field">
+          <label for="student-class">Kelas</label>
+          <input type="text" id="student-class" value="V (Lima)" />
+        </div>
+        <div class="field">
+          <label for="student-absen">Nomor Absen</label>
+          <input type="text" id="student-absen" placeholder="Contoh: 12" />
+        </div>
+      </div>
+      <div class="action-row">
+        <div class="btn-group">
+          <button class="btn btn-primary" id="btn-check-all">✅ Periksa Semua Jawaban</button>
+          <button class="btn btn-emerald" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-danger-outline" id="btn-reset">🔄 Reset Jawaban</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel Skor -->
+    <section id="score-panel">
+      <h3 style="color:#065f46; font-size:1.12rem;">📊 Rekap Hasil Penilaian Otomatis</h3>
+      <p id="score-greeting" style="font-size:0.9rem; color:#334155; margin-top:0.2rem;"></p>
+      <div class="score-grid">
+        <div class="score-box">
+          <div class="score-val" id="score-pg">0 / 30</div>
+          <div class="score-lbl">Pilihan Ganda (30 soal)</div>
+        </div>
+        <div class="score-box">
+          <div class="score-val" id="score-isian">0 / 10</div>
+          <div class="score-lbl">Isian Singkat (10 soal)</div>
+        </div>
+        <div class="score-box">
+          <div class="score-val" id="score-utama">0 / 100</div>
+          <div class="score-lbl">Nilai Objektif Paket Utama</div>
+        </div>
+        <div class="score-box">
+          <div class="score-val" id="score-akm">0 / 8</div>
+          <div class="score-lbl">AKM Objektif (PG/PGK/BS/Jodoh)</div>
+        </div>
+      </div>
+      <p style="font-size:0.82rem; color:#475569; margin-top:0.75rem;">
+        💡 <em>Catatan: Soal Esai (No. 41–45), AKM Uraian, dan HOTS menampilkan <strong>Pedoman Jawaban</strong> di bawah setiap kotak agar dapat dikoreksi bersama guru/orang tua.</em>
+      </p>
+    </section>
+
+    <!-- Kontainer Bagian Soal -->
+    <div id="sec-pg" class="view-section"></div>
+    <div id="sec-isian" class="view-section"></div>
+    <div id="sec-esai" class="view-section"></div>
+    <div id="sec-akm" class="view-section"></div>
+    <div id="sec-hots" class="view-section"></div>
+    <div id="sec-kisi" class="view-section hidden"></div>
+  </main>
+
+  <footer>
+    Disusun untuk persiapan SAS Ganjil IPAS Kelas V — SD Terpadu Al-Fikri Ngabang (TP 2026/2027).
+  </footer>
+
+  <script>
+    const DATA = {"metadata":{"pemerintah":"PEMERINTAH KABUPATEN LANDAK","dinas":"DINAS PENDIDIKAN DAN KEBUDAYAAN KABUPATEN LANDAK","yayasan":"YAYASAN PUDI JAMBUN","sekolah":"SEKOLAH DASAR (SD) TERPADU AL-FIKRI","alamat":"Alamat : Jln. Raden Ismahayana Desa Raja Kec. Ngabang Kab. Landak 78357 NPSN 69961029","judulUjian":"PENILAIAN SUMATIF AKHIR SEMESTER (SAS) GANJIL","tahunPelajaran":"TAHUN PELAJARAN 2026/2027","mapel":"Ilmu Pengetahuan Alam dan Sosial (IPAS)","kelasSemester":"V (Lima) / Ganjil","waktu":"60 Menit","kurikulum":"Kurikulum Merdeka (Erlangga Sprint IPAS Kelas V)"},"pgQuestions":[{"no":1,"bab":"Bab 1","indikator":"Mengetahui letak geografis Indonesia (daratan dan perairan)","level":"L1 (C1)","q":"Secara geografis, wilayah Indonesia berada di posisi silang yang strategis karena terletak di antara dua benua dan dua samudra, yaitu ....","options":{"A":"Benua Asia dan Australia serta Samudra Hindia dan Pasifik","B":"Benua Afrika dan Australia serta Samudra Atlantik dan Arktik","C":"Benua Asia dan Eropa serta Samudra Hindia dan Atlantik","D":"Benua Amerika dan Australia serta Samudra Atlantik dan Pasifik"},"answer":"A","pembahasan":"Berdasarkan letak geografisnya, Indonesia diapit oleh Benua Asia dan Benua Australia serta Samudra Hindia dan Samudra Pasifik."},{"no":2,"bab":"Bab 1","indikator":"Mengetahui letak geografis dan fungsi peta","level":"L2 (C2)","q":"Perhatikan pernyataan-pernyataan tentang peta berikut!\n(1) Menyajikan gambaran wilayah di permukaan bumi dalam bentuk kecil dan lengkap.\n(2) Memperlihatkan bentuk kenampakan alam daratan maupun perairan di suatu daerah.\n(3) Tidak dapat dijadikan acuan dalam perencanaan pembangunan daerah.\n(4) Hanya memuat informasi mengenai kehidupan sosial masyarakat.\nPernyataan tentang fungsi peta yang benar ditunjukkan oleh nomor ....","options":{"A":"(1) dan (2)","B":"(1) dan (3)","C":"(2) dan (4)","D":"(3) dan (4)"},"answer":"A","pembahasan":"Peta berfungsi menyajikan wilayah dalam skala kecil serta memperlihatkan bentuk permukaan bumi (daratan & perairan) dan menjadi acuan perencanaan pembangunan."},{"no":3,"bab":"Bab 1","indikator":"Mengidentifikasi latar belakang kedatangan penjajah ke Indonesia","level":"L1 (C2)","q":"Salah satu faktor utama yang mendorong bangsa-bangsa Eropa melakukan penjelajahan samudra hingga sampai ke wilayah Nusantara pada masa lampau adalah ....","options":{"A":"membantu masyarakat Nusantara membangun pelabuhan modern","B":"perkembangan ilmu pengetahuan pada masa Renaisans dan pencarian rempah-rempah","C":"keinginan mempelajari budaya dan bahasa daerah di Indonesia","D":"banyaknya kerajaan maritim di Indonesia yang meminta bantuan"},"answer":"B","pembahasan":"Perkembangan ilmu pengetahuan & teknologi pelayaran pada masa Renaisans serta keinginan mencari rempah-rempah (semboyan 3G) mendorong penjelajahan samudra."},{"no":4,"bab":"Bab 1","indikator":"Mengidentifikasi perjuangan rakyat Indonesia melawan penjajah","level":"L1 (C1)","q":"Perlawanan rakyat Sumatra Barat terhadap campur tangan penjajah Belanda yang berlangsung pada tahun 1821–1837 dikenal dengan nama Perang Padri. Tokoh pemimpin terkenal dalam perang tersebut adalah ....","options":{"A":"Pangeran Diponegoro","B":"Sultan Hasanuddin","C":"Tuanku Imam Bonjol","D":"Kapitan Pattimura"},"answer":"C","pembahasan":"Tuanku Imam Bonjol merupakan tokoh pemimpin perjuangan rakyat Sumatra Barat dalam Perang Padri melawan penjajah Belanda."},{"no":5,"bab":"Bab 1","indikator":"Menjelaskan Indonesia sebagai negara maritim dan agraris","level":"L1 (C2)","q":"Indonesia mendapat julukan sebagai negara agraris sekaligus negara maritim. Alasan Indonesia dijuluki sebagai negara agraris adalah ....","options":{"A":"sebagian besar penduduknya bekerja di bidang pertanian","B":"wilayahnya hanya terdiri atas daratan luas tanpa lautan","C":"hampir seluruh penduduknya bekerja di sektor pertambangan","D":"memiliki jumlah kapal penangkap ikan terbanyak di Eropa"},"answer":"A","pembahasan":"Indonesia disebut negara agraris karena memiliki tanah subur dan sebagian besar penduduknya bermata pencarian di bidang pertanian."},{"no":6,"bab":"Bab 1","indikator":"Menjelaskan keistimewaan kekayaan alam Indonesia (hutan & tambang)","level":"L2 (C2)","q":"Indonesia memiliki hutan hujan tropis yang sangat luas sehingga dijuluki paru-paru dunia. Fungsi utama hutan hujan tropis bagi kehidupan di bumi adalah ....","options":{"A":"tempat utama penambangan emas dan batu bara","B":"penyuplai oksigen dan penyerap karbon dioksida","C":"jalur perdagangan kapal kargo antarbenua","D":"menghasilkan garam dan hasil perikanan laut"},"answer":"B","pembahasan":"Tumbuhan di hutan hujan tropis berfotosintesis menyerap karbon dioksida dan melepaskan oksigen yang sangat penting bagi keseimbangan alam."},{"no":7,"bab":"Bab 1","indikator":"Menganalisis dampak posisi strategis dan keistimewaan Indonesia","level":"L3 (C4) [HOTS]","q":"Posisi strategis Indonesia di jalur perdagangan dunia membawa berbagai dampak. Berikut ini yang merupakan pasangan tepat antara dampak positif dan contoh kejahatan laut yang masih sering dihadapi nelayan Indonesia adalah ....","options":{"A":"Dampak positif: pencemaran laut oleh minyak; Kejahatan laut: banjir rob","B":"Dampak positif: berkurangnya keragaman budaya; Kejahatan laut: kebakaran pasar ikan","C":"Dampak positif: pembajakan kapal dagang; Kejahatan laut: kekeringan di pantai","D":"Dampak positif: meningkatnya lapangan kerja pelayaran & logistik; Kejahatan laut: pencurian ikan oleh kapal asing"},"answer":"D","pembahasan":"Posisi strategis membuka lapangan kerja pelayaran dan logistik, namun wilayah laut yang luas rentan terhadap pencurian ikan (illegal fishing) oleh kapal asing."},{"no":8,"bab":"Bab 2","indikator":"Membedakan proses kegiatan ekonomi (produksi, distribusi, konsumsi)","level":"L2 (C3)","q":"Perhatikan pernyataan kegiatan ekonomi berikut!\n(1) Tina makan es krim rasa cokelat di teras rumah.\n(2) Adik membuat kalung kerajinan dari manik-manik untuk dijual.\n(3) Ibu membeli minyak goreng di warung untuk memasak.\n(4) Paman mengantarkan barang pesanan kerajinan ke rumah pelanggan.\nContoh kegiatan produksi dan distribusi secara berurutan ditunjukkan oleh nomor ....","options":{"A":"(1) dan (3)","B":"(2) dan (4)","C":"(3) dan (4)","D":"(2) dan (3)"},"answer":"B","pembahasan":"Membuat kalung dari manik-manik (2) menghasilkan barang (produksi), sedangkan mengantarkan pesanan ke pelanggan (4) menyalurkan barang (distribusi). Nomor (1) dan (3) termasuk konsumsi."},{"no":9,"bab":"Bab 2","indikator":"Mengidentifikasi peran pelaku kegiatan ekonomi","level":"L2 (C2)","stimulus":"Ilustrasi: Para pedagang di pasar tradisional menjajakan berbagai sayur, buah, bumbu dapur, dan ikan segar kepada pembeli yang datang berbelanja.","svgId":"pasar","q":"Perhatikan ilustrasi pasar tradisional tersebut! Para pedagang yang berperan menyalurkan barang dagangan dari petani atau produsen hingga sampai ke tangan pembeli berfungsi sebagai ....","options":{"A":"konsumen akhir yang menghabiskan barang","B":"produsen bahan mentah pertanian","C":"distributor yang menyalurkan barang ke konsumen","D":"pengawas keuangan pasar tradisional"},"answer":"C","pembahasan":"Pedagang di pasar menyalurkan barang dari produsen kepada masyarakat pembeli (konsumen), sehingga berperan sebagai distributor."},{"no":10,"bab":"Bab 2","indikator":"Mengidentifikasi jenis-jenis usaha ekonomi masyarakat","level":"L1 (C2)","q":"Usaha ekonomi masyarakat terdiri atas berbagai bidang. Contoh jenis usaha yang termasuk dalam bidang perdagangan adalah ....","options":{"A":"perkebunan teh di lereng gunung","B":"pabrik makanan ringan","C":"peternakan ayam petelur","D":"toko sepatu dan perlengkapan sekolah"},"answer":"D","pembahasan":"Toko sepatu bergerak dalam jual beli barang tanpa mengubah bentuknya (perdagangan). Perkebunan dan peternakan termasuk agraris, pabrik termasuk perindustrian."},{"no":11,"bab":"Bab 2","indikator":"Mengidentifikasi usaha perseorangan dan usaha kelompok","level":"L2 (C2)","q":"Banyak pedagang makanan atau toko kelontong di sekitar kita dikelola sebagai usaha perseorangan. Salah satu kelebihan usaha perseorangan dibandingkan usaha kelompok adalah ....","options":{"A":"modal dan kemampuan pengelolaan sangat terbatas","B":"pengambilan keputusan dapat dilakukan dengan cepat karena ditentukan sendiri","C":"keuntungan usaha wajib dibagi rata dengan pemilik modal lain","D":"risiko kerugian selalu ditanggung bersama banyak orang"},"answer":"B","pembahasan":"Kelebihan usaha perseorangan adalah pemilik bebas dan cepat dalam mengambil keputusan serta seluruh keuntungan menjadi milik pribadi."},{"no":12,"bab":"Bab 2","indikator":"Menganalisis faktor sarana prasarana dalam kegiatan ekonomi","level":"L2 (C3)","q":"Akses jalan yang rusak parah di suatu daerah pegunungan sering menghambat truk pengangkut hasil panen menuju pasar kota. Dampak langsung kondisi tersebut terhadap kegiatan ekonomi adalah ....","options":{"A":"barang hasil panen lebih cepat sampai ke toko","B":"harga barang di pasar menjadi sangat murah bagi petani","C":"toko di kota penuh dengan pasokan barang baru setiap jam","D":"keterlambatan pengiriman barang sehingga barang mudah membusuk"},"answer":"D","pembahasan":"Kerusakan sarana jalan menghambat proses distribusi, menyebabkan keterlambatan pengiriman barang dan berpotensi menurunkan kualitas barang panen."},{"no":13,"bab":"Bab 2","indikator":"Menjelaskan peran teknologi dalam kegiatan ekonomi daerah","level":"L2 (C2)","q":"Suatu daerah memiliki cadangan bijih emas yang melimpah, tetapi belum mampu memanfaatkannya secara maksimal. Selain sumber daya manusia yang terampil, faktor penting yang harus dimiliki daerah tersebut agar SDA tambang bernilai ekonomi tinggi adalah ....","options":{"A":"jumlah konsumen yang sangat banyak di desa","B":"teknologi pengolahan yang memadai dan ramah lingkungan","C":"pasar tradisional di setiap sudut jalan","D":"banyaknya tempat wisata pantai di daerah lain"},"answer":"B","pembahasan":"Ketersediaan teknologi pengolahan sangat memengaruhi pemanfaatan SDA tambang serta meningkatkan kecepatan dan efisiensi produk."},{"no":14,"bab":"Bab 2","indikator":"Mengidentifikasi upaya pengembangan potensi daerah dan budaya","level":"L2 (C3) [HOTS]","q":"Suatu desa memiliki kain tenun khas yang indah dan pemandangan alam yang asri, namun belum banyak dikenal masyarakat luar. Langkah paling tepat untuk mengembangkan dan melestarikan kedua potensi daerah tersebut adalah ....","options":{"A":"mengganti kain tenun dengan pakaian impor agar tampak modern","B":"menutup kawasan wisata alam agar tidak ada wisatawan yang datang","C":"mendokumentasikan motif tenun, mengajarkannya ke generasi muda, serta mempromosikan wisata secara kreatif sambil menjaga kebersihan","D":"melarang warga sekitar berjualan di dekat kawasan wisata"},"answer":"C","pembahasan":"Pelestarian budaya dilakukan melalui dokumentasi, pewarisan ke generasi muda, dan promosi kreatif, disertai menjaga kebersihan kawasan wisata."},{"no":15,"bab":"Bab 3","indikator":"Menjelaskan komponen abiotik dan biotik dalam ekosistem","level":"L1 (C1)","q":"Ekosistem tersusun atas komponen biotik dan abiotik yang saling berinteraksi. Kelompok berikut yang seluruhnya merupakan komponen abiotik adalah ....","options":{"A":"air, tanah, udara, dan sinar matahari","B":"oksigen, siput, dan cahaya matahari","C":"elang, cacing tanah, dan pohon padi","D":"suhu udara, tumbuhan hijau, dan batu"},"answer":"A","pembahasan":"Komponen abiotik adalah benda tak hidup dalam ekosistem, seperti air, tanah, udara (oksigen/karbon dioksida), suhu, dan cahaya matahari."},{"no":16,"bab":"Bab 3","indikator":"Menjelaskan peran komponen biotik (produsen, konsumen, dekomposer)","level":"L1 (C2)","q":"Pada ekosistem darat, daun-daun yang gugur dan bangkai hewan tidak terus menumpuk karena berubah menjadi tanah humus yang subur. Makhluk hidup yang berperan sebagai pengurai (dekomposer) adalah ....","options":{"A":"ulat, belalang, dan burung pipit","B":"jamur, bakteri, dan cacing tanah","C":"tanah, air hujan, dan jamur","D":"rumput, bakteri, dan kelinci"},"answer":"B","pembahasan":"Jamur, bakteri pengurai, dan cacing tanah berperan menguraikan sisa makhluk hidup yang telah mati menjadi unsur hara/humus."},{"no":17,"bab":"Bab 3","indikator":"Mengidentifikasi hubungan interaksi antarorganisme (simbiosis)","level":"L2 (C2)","q":"Bunga anggrek sering ditemukan menempel pada batang pohon yang tinggi untuk mendapatkan cukup sinar matahari, sedangkan pohon inang tidak dirugikan maupun diuntungkan. Hubungan antara anggrek dan pohon inang tersebut merupakan contoh simbiosis ....","options":{"A":"mutualisme","B":"parasitisme","C":"kompetisi","D":"komensalisme"},"answer":"D","pembahasan":"Simbiosis komensalisme terjadi apabila satu pihak mendapat keuntungan (anggrek mendapat tempat & cahaya), sedangkan pihak lain (pohon) tidak dirugikan."},{"no":18,"bab":"Bab 3","indikator":"Memahami urutan rantai makanan pada ekosistem","level":"L2 (C3)","q":"Di sebuah ekosistem sawah ditemukan empat jenis makhluk hidup berikut:\n(1) Elang\n(2) Ulat\n(3) Padi\n(4) Burung pipit\nUrutan rantai makanan yang paling tepat pada ekosistem sawah tersebut adalah ....","options":{"A":"(1) → (2) → (3) → (4)","B":"(2) → (4) → (3) → (1)","C":"(3) → (2) → (4) → (1)","D":"(4) → (3) → (2) → (1)"},"answer":"C","pembahasan":"Rantai makanan selalu dimulai dari produsen: Padi (3) dimakan Ulat (2), ulat dimakan Burung pipit (4), dan burung pipit dimakan Elang (1)."},{"no":19,"bab":"Bab 3","indikator":"Menganalisis dampak perubahan populasi pada jaring-jaring makanan","level":"L3 (C4) [HOTS]","stimulus":"Skema Jaring-Jaring Makanan Sawah:\n• Padi → Belalang → Katak → Ular → Burung Elang\n• Padi → Tikus → Ular → Burung Elang\n• Padi → Tikus → Burung Elang\n• Belalang → Tikus","svgId":"jaringSawah","q":"Perhatikan skema jaring-jaring makanan ekosistem sawah di atas! Jika banyak orang menangkap belalang secara besar-besaran untuk pakan burung peliharaan, kemungkinan yang paling tepat terjadi pada ekosistem sawah adalah ....","options":{"A":"jumlah katak langsung meningkat tajam karena tidak ada pemangsa","B":"populasi katak dan tikus bersaing ketat memperebutkan belalang yang tersisa sehingga jumlah katak menurun","C":"jumlah padi berkurang drastis karena tidak ada belalang","D":"burung elang berubah menjadi pemakan tumbuhan padi"},"answer":"B","pembahasan":"Katak dan tikus sama-sama memakan belalang. Jika belalang berkurang drastis, terjadi kompetisi antara katak dan tikus serta populasi katak kekurangan makanan."},{"no":20,"bab":"Bab 3","indikator":"Memahami peran konsumen puncak dan jaring-jaring makanan laut","level":"L2 (C2)","stimulus":"Skema Jaring-Jaring Makanan Laut:\n• Rumput laut → Kepiting → Penguin → Anjing laut → Paus orca\n• Rumput laut → Cumi-cumi → Penguin → Paus orca\n• Rumput laut → Cumi-cumi → Anjing laut → Paus orca","svgId":"jaringLaut","q":"Berdasarkan skema jaring-jaring makanan laut tersebut, pernyataan yang paling tepat adalah ....","options":{"A":"kepiting berperan sebagai produsen penghasil makanan sendiri","B":"rumput laut berperan sebagai konsumen tingkat I","C":"cumi-cumi memiliki peran yang sama persis dengan paus orca","D":"paus orca menempati posisi predator puncak (tingkat akhir) karena tidak dimangsa hewan lain"},"answer":"D","pembahasan":"Paus orca berada di puncak jaring-jaring makanan (konsumen akhir/predator puncak) karena memakan penguin dan anjing laut serta tidak memiliki predator alami."},{"no":21,"bab":"Bab 3","indikator":"Menganalisis perubahan jaring-jaring makanan akibat hilangnya satu komponen","level":"L3 (C4) [HOTS]","q":"Pada suatu ekosistem sawah, populasi katak menurun drastis akibat penangkapan liar oleh manusia. Kemungkinan perubahan yang langsung terjadi pada rantai makanan Padi → Belalang → Katak → Ular adalah ....","options":{"A":"populasi ular menurun karena kekurangan makanan dan populasi belalang meningkat","B":"populasi padi meningkat sangat subur karena dimakan belalang","C":"populasi belalang ikut punah bersamaan dengan katak","D":"populasi ular bertambah banyak karena memakan padi"},"answer":"A","pembahasan":"Jika katak menurun, pemangsa belalang berkurang sehingga belalang meningkat (mengancam padi), sementara ular kekurangan makanan sehingga populasinya menurun."},{"no":22,"bab":"Bab 3","indikator":"Memahami hubungan piramida makanan dan keseimbangan ekosistem","level":"L2 (C2)","q":"Pada sebuah piramida makanan, kelompok makhluk hidup yang memiliki jumlah individu dan energi paling besar terletak pada tingkatan paling bawah, yaitu ....","options":{"A":"konsumen tingkat III (predator puncak)","B":"konsumen tingkat II (karnivora)","C":"produsen (tumbuhan hijau)","D":"konsumen tingkat I (herbivora)"},"answer":"C","pembahasan":"Dalam piramida makanan, makin rendah tingkatannya makin banyak jumlah makhluk hidup dan energinya. Produsen menempati dasar piramida."},{"no":23,"bab":"Bab 4","indikator":"Menjelaskan pentingnya air dan perannya dalam kehidupan","level":"L1 (C1)","q":"Air disebut sebagai sumber kehidupan di bumi. Alasan utama seluruh makhluk hidup sangat membutuhkan air adalah ....","options":{"A":"air hanya digunakan oleh manusia untuk mencuci kendaraan","B":"semua makhluk hidup (manusia, hewan, dan tumbuhan) membutuhkan air untuk bertahan hidup","C":"air hanya berguna sebagai sarana rekreasi di pantai","D":"air mudah ditemukan hanya di wilayah perkotaan"},"answer":"B","pembahasan":"Air diperlukan manusia untuk minum dan kebutuhan hidup, hewan untuk minum/habitat, serta tumbuhan untuk fotosintesis dan pertumbuhan."},{"no":24,"bab":"Bab 4","indikator":"Memahami proses siklus air dan terbentuknya mata air","level":"L2 (C2)","svgId":"siklusAir","q":"Air hujan yang jatuh ke permukaan bumi sebagian akan meresap ke dalam pori-pori tanah melalui proses infiltrasi. Air tanah tersebut suatu saat dapat keluar kembali ke permukaan tanah sebagai sumber air bersih alami yang dikenal dengan nama ....","options":{"A":"air limbah","B":"embun beku","C":"uap awan","D":"mata air"},"answer":"D","pembahasan":"Air tanah hasil infiltrasi yang muncul kembali ke permukaan bumi secara alami disebut mata air."},{"no":25,"bab":"Bab 4","indikator":"Memahami pemanfaatan energi air untuk pembangkit listrik","level":"L1 (C1)","q":"Pembangkit Listrik Tenaga Air (PLTA) banyak dibangun di daerah yang memiliki bendungan atau waduk besar. PLTA menghasilkan listrik dengan memanfaatkan ....","options":{"A":"aliran air yang deras untuk memutar turbin generator","B":"tiupan angin kencang untuk menggerakkan kincir","C":"pembakaran batu bara untuk memanaskan air sungai","D":"cahaya matahari untuk memanaskan waduk secara langsung"},"answer":"A","pembahasan":"PLTA (energi hidroelektrik) memanfaatkan energi gerak dari aliran air bendungan atau sungai deras untuk memutar turbin pembangkit listrik."},{"no":26,"bab":"Bab 4","indikator":"Mengidentifikasi jenis-jenis energi alternatif dari air dan laut","level":"L2 (C2)","q":"Di daerah pesisir selatan Jawa dikembangkan pembangkit listrik yang memanfaatkan gerakan naik dan turunnya permukaan air laut secara teratur setiap hari akibat pengaruh gaya gravitasi bulan. Jenis energi yang dimanfaatkan adalah ....","options":{"A":"energi panas bumi (geotermal)","B":"energi gelombang ombak permukaan","C":"energi pasang surut air laut","D":"energi biomassa dari hutan bakau"},"answer":"C","pembahasan":"Naik turunnya permukaan air laut secara teratur akibat gaya gravitasi bulan disebut pasang surut air laut dan menghasilkan energi pasang surut."},{"no":27,"bab":"Bab 4","indikator":"Membedakan ciri air bersih dan air tercemar","level":"L1 (C1)","q":"Sebelum menggunakan air sungai atau sumur untuk kebutuhan sehari-hari, kita harus memastikan kualitas air tersebut. Berikut ini yang merupakan ciri-ciri air yang sudah tercemar adalah ....","options":{"A":"berbau tidak sedap, berwarna keruh, dan mungkin berasa","B":"terasa sejuk, segar, dan tidak berwarna","C":"jernih, tidak berbau, dan tidak memiliki rasa","D":"mengalir deras dari mata air pegunungan"},"answer":"A","pembahasan":"Air bersih tidak berwarna, tidak berbau, dan tidak berasa. Sebaliknya, air tercemar tampak keruh/berwarna, berbau, atau mengandung zat pencemar."},{"no":28,"bab":"Bab 4","indikator":"Menganalisis dampak penebangan hutan terhadap ketersediaan energi air","level":"L3 (C4) [HOTS]","q":"Di Desa Harapan, air hujan mengisi bendungan PLTA sehingga listrik desa menyala lancar. Namun, warga mulai menebang pohon secara liar di daerah hulu sungai untuk membuka lahan. Dampak jangka panjang yang paling mungkin terjadi pada bendungan tersebut adalah ....","options":{"A":"turbin pembangkit listrik selalu berputar lebih cepat sepanjang tahun","B":"bendungan selalu penuh air meskipun memasuki musim kemarau panjang","C":"kualitas air bendungan menjadi makin jernih dan bersih","D":"air bendungan cepat meluap membawa lumpur saat hujan dan cepat surut saat musim kemarau"},"answer":"D","pembahasan":"Penebangan pohon di hulu menghilangkan akar penyerap air hujan, sehingga saat hujan terjadi erosi/banjir dan saat kemarau cadangan air tanah berkurang sehingga bendungan cepat surut."},{"no":29,"bab":"Bab 4","indikator":"Menganalisis dampak kegiatan manusia terhadap siklus air","level":"L2 (C3)","q":"Banyak permukaan tanah di kawasan perkotaan kini ditutup dengan lapisan beton dan aspal secara menyeluruh. Akibat yang ditimbulkan terhadap salah satu tahapan siklus air adalah ....","options":{"A":"laju penyerapan air ke dalam tanah (infiltrasi) terganggu sehingga memicu genangan banjir dan krisis air tanah","B":"proses kondensasi awan di langit berhenti sama sekali","C":"volume air hujan langsung bertambah dua kali lipat","D":"cadangan air tanah makin melimpah karena air tidak bisa menguap"},"answer":"A","pembahasan":"Beton dan aspal menutup pori-pori tanah sehingga menghalangi proses infiltrasi; air hujan tidak terserap dan langsung mengalir di permukaan menjadi banjir."},{"no":30,"bab":"Bab 4","indikator":"Mengidentifikasi cara menjaga kelestarian dan menghemat air","level":"L2 (C2)","q":"Perhatikan upaya-upaya pemanfaatan air berikut!\n(1) Membiarkan keran air terus mengalir saat menyabuni tangan.\n(2) Tidak membuang sampah atau limbah sabun ke sungai.\n(3) Mencuci kendaraan setiap hari menggunakan selang air deras.\n(4) Menanam pohon di sekitar sumber air dan mematikan keran setelah digunakan.\nUpaya yang tepat untuk menjaga kelestarian serta kualitas air ditunjukkan oleh nomor ....","options":{"A":"(1) dan (2)","B":"(1) dan (3)","C":"(2) dan (4)","D":"(3) dan (4)"},"answer":"C","pembahasan":"Tidak membuang sampah/limbah ke sungai (2) menjaga kualitas air, sementara menanam pohon dan menutup keran (4) menjaga ketersediaan dan menghemat air."}],"isianQuestions":[{"no":31,"bab":"Bab 1","indikator":"Menjelaskan Indonesia sebagai negara maritim","q":"Indonesia dikenal sebagai negara ................................. karena memiliki wilayah laut yang sangat luas serta kaya akan hasil laut.","answer":"maritim","acceptedAnswers":["maritim","negara maritim","kepulauan"],"pembahasan":"Negara maritim adalah negara yang memiliki wilayah perairan laut yang sangat luas dan kaya sumber daya kelautan."},{"no":32,"bab":"Bab 1","indikator":"Mengidentifikasi tujuan penjelajahan bangsa Eropa (3G)","q":"Tujuan kedatangan bangsa-bangsa Eropa ke Nusantara dikenal dengan semboyan 3G, yaitu gold (kekayaan), glory (kejayaan), dan ................................. (penyebaran agama).","answer":"gospel","acceptedAnswers":["gospel"],"pembahasan":"Semboyan 3G terdiri atas Gold (mencari kekayaan/rempah), Glory (mencari kejayaan), dan Gospel (menyebarkan agama)."},{"no":33,"bab":"Bab 2","indikator":"Membedakan proses kegiatan ekonomi","q":"Kegiatan menyalurkan atau mengirimkan barang hasil produksi dari produsen hingga sampai ke tangan konsumen disebut .................................","answer":"distribusi","acceptedAnswers":["distribusi","kegiatan distribusi"],"pembahasan":"Distribusi adalah kegiatan menyalurkan barang atau jasa dari produsen kepada konsumen."},{"no":34,"bab":"Bab 2","indikator":"Mengidentifikasi usaha peningkatan hasil pertanian","q":"Usaha meningkatkan hasil pertanian dengan cara memperluas lahan tanam baru (seperti membuka ladang pertanian baru) disebut .................................","answer":"ekstensifikasi","acceptedAnswers":["ekstensifikasi","ekstensifikasi pertanian"],"pembahasan":"Ekstensifikasi adalah perluasan areal pertanian untuk meningkatkan hasil produksi, sedangkan intensifikasi mengoptimalkan lahan yang sudah ada."},{"no":35,"bab":"Bab 3","indikator":"Menjelaskan komponen ekosistem (pengurai/dekomposer)","q":"Makhluk hidup seperti bakteri dan jamur yang bertugas menguraikan sisa tumbuhan serta hewan yang telah mati menjadi unsur hara dalam tanah disebut .................................","answer":"pengurai (dekomposer)","acceptedAnswers":["pengurai","dekomposer","pengurai / dekomposer","pengurai (dekomposer)"],"pembahasan":"Pengurai atau dekomposer menguraikan bahan organik makhluk hidup mati sehingga menyuburkan tanah (humus)."},{"no":36,"bab":"Bab 3","indikator":"Menjelaskan interaksi simbiosis dalam ekosistem","q":"Hubungan antara ikan remora yang berenang di sekitar tubuh ikan hiu untuk memperoleh sisa makanan sementara ikan hiu tidak merasa dirugikan disebut simbiosis .................................","answer":"komensalisme","acceptedAnswers":["komensalisme","simbiosis komensalisme"],"pembahasan":"Pada simbiosis komensalisme, satu pihak diuntungkan sedangkan pihak lainnya tidak untung dan tidak dirugikan."},{"no":37,"bab":"Bab 3","indikator":"Memahami dampak perubahan rantai makanan","q":"Pada rantai makanan Padi → Belalang → Katak → Ular, jika populasi konsumen tingkat I (belalang) menurun drastis, maka jumlah produsen (tanaman padi) akan .................................","answer":"meningkat (bertambah)","acceptedAnswers":["meningkat","bertambah","banyak","tumbuh subur","naik","meningkat / bertambah"],"pembahasan":"Karena hama pemakan padi (belalang) berkurang drastis, tanaman padi lebih terjaga dan populasinya meningkat."},{"no":38,"bab":"Bab 4","indikator":"Menjelaskan tahapan siklus air","q":"Dalam siklus air, proses meresapnya air hujan ke dalam lapisan tanah melalui pori-pori tanah dan akar tumbuhan dinamakan .................................","answer":"infiltrasi","acceptedAnswers":["infiltrasi","penyerapan"],"pembahasan":"Infiltrasi adalah proses meresapnya air permukaan ke dalam tanah yang mengisi cadangan air tanah."},{"no":39,"bab":"Bab 4","indikator":"Memahami pemanfaatan energi terbarukan dari uap air bumi","q":"Energi terbarukan yang memanfaatkan uap air panas dari dalam perut bumi untuk memutar turbin pembangkit listrik disebut energi .................................","answer":"panas bumi (geotermal)","acceptedAnswers":["panas bumi","geotermal","geothermal","panas bumi (geotermal)","energi panas bumi"],"pembahasan":"Energi panas bumi (geotermal) memanfaatkan panas dan uap air dari dalam bumi untuk menggerakkan turbin listrik."},{"no":40,"bab":"Bab 4","indikator":"Memahami pemanfaatan energi air laut","q":"Pembangkit listrik yang memanfaatkan gerakan ombak air laut untuk memutar turbin disebut pembangkit listrik energi .................................","answer":"gelombang laut","acceptedAnswers":["gelombang laut","ombak","ombak laut","gelombang"],"pembahasan":"Energi gelombang laut memanfaatkan gerakan naik-turun ombak laut untuk menghasilkan energi listrik."}],"esaiQuestions":[{"no":41,"bab":"Bab 1","indikator":"Menjelaskan Indonesia sebagai negara maritim dan agraris serta dampak letak geografis","q":"Mengapa Indonesia disebut sebagai negara maritim sekaligus negara agraris? Tuliskan pula masing-masing 2 dampak positif dan 2 dampak negatif dari posisi strategis Indonesia dalam jalur perdagangan dunia!","kunci":"1) Negara maritim karena wilayah laut Indonesia sangat luas (sekitar 70% wilayah Indonesia berupa laut dengan >17.000 pulau dan kaya hasil laut). Negara agraris karena tanahnya subur dan sebagian besar penduduknya bekerja di bidang pertanian.\n2) Dampak positif: terbukanya lapangan kerja di bidang pelayaran dan logistik; meningkatnya perdagangan dan devisa negara; terjadinya pertukaran budaya dan teknologi.\n3) Dampak negatif: pencurian ikan oleh kapal asing (illegal fishing); ancaman pembajakan dan konflik wilayah laut; pencemaran laut akibat tumpahan minyak/sampah; masuknya budaya asing yang tidak sesuai.","skorMax":4},{"no":42,"bab":"Bab 2","indikator":"Membedakan kegiatan ekonomi dan mengidentifikasi sarana distribusi daerah","q":"Jelaskan perbedaan antara kegiatan produksi, distribusi, dan konsumsi beserta masing-masing 1 contoh kegiatannya! Kemudian, jelaskan mengapa pelabuhan memiliki peran penting dalam kegiatan ekonomi suatu daerah!","kunci":"1) Produksi: kegiatan membuat/menghasilkan barang atau jasa (contoh: membuat roti di pabrik/kerajinan tanah liat). Distribusi: kegiatan menyalurkan barang dari produsen ke konsumen (contoh: kurir mengantar barang/pedagang pasar menjual sayur). Konsumsi: kegiatan menggunakan/menghabiskan nilai guna barang atau jasa (contoh: makan nasi, memakai baju).\n2) Pelabuhan penting karena menjadi sarana dan prasarana utama distribusi barang antarpulau maupun antarnegara, mempercepat pengiriman barang, dan menggerakkan ekonomi perdagangan daerah.","skorMax":4},{"no":43,"bab":"Bab 3","indikator":"Memahami perbedaan rantai makanan dan jaring-jaring makanan serta keseimbangan ekosistem","q":"Apa perbedaan antara rantai makanan dan jaring-jaring makanan? Tuliskan satu contoh rantai makanan di ekosistem sawah, lalu jelaskan apa yang terjadi jika salah satu komponen dalam rantai makanan tersebut punah!","kunci":"1) Rantai makanan adalah satu jalur urutan peristiwa makan dan dimakan antarmakhluk hidup untuk perpindahan energi. Jaring-jaring makanan adalah gabungan beberapa rantai makanan yang saling berhubungan dalam satu ekosistem.\n2) Contoh di sawah: Padi → Belalang → Katak → Ular → Burung Elang.\n3) Jika salah satu komponen punah, keseimbangan ekosistem terganggu: organisme yang berada di bawahnya (mangsa) dapat membludak, sedangkan organisme pemangsanya kekurangan makanan dan menurun populasinya.","skorMax":4},{"no":44,"bab":"Bab 4","indikator":"Menjelaskan siklus air dan dampak gangguan infiltrasi akibat betonisasi","q":"Mengapa air di permukaan bumi tidak pernah habis meskipun terus digunakan oleh manusia, hewan, dan tumbuhan? Jelaskan pula 2 dampak buruk jika permukaan tanah di perkotaan ditutup beton secara menyeluruh terhadap siklus air!","kunci":"1) Air tidak pernah habis karena mengalami siklus air yang berulang terus-menerus: evaporasi (penguapan) → kondensasi (pengembunan membentuk awan) → presipitasi (hujan) → infiltrasi (penyerapan ke tanah) dan kembali mengalir ke sungai/laut.\n2) Dampak penutupan tanah dengan beton: (a) proses infiltrasi (penyerapan air ke tanah) terhambat sehingga cadangan air tanah dan mata air menurun saat kemarau; (b) air hujan langsung mengalir di permukaan dan menyebabkan genangan atau banjir saat musim hujan.","skorMax":4},{"no":45,"bab":"Bab 4","indikator":"Menganalisis dampak pencemaran & penggundulan hutan serta langkah pelestarian air","q":"Di sebuah desa, sebagian warga membuang limbah rumah tangga dan air sabun cucian ke sungai, sementara di bagian hulu banyak pohon ditebang. Jelaskan dampak kondisi tersebut terhadap kualitas air dan keseimbangan ekosistem sungai, lalu tuliskan 3 langkah nyata yang dapat kamu lakukan sebagai pelajar untuk menjaga kelestarian air!","kunci":"1) Dampak: air sungai menjadi tercemar (keruh, berbau, beracun) sehingga ikan dan biota air mati; di bagian hulu hilangnya pohon mengurangi daya serap air sehingga memicu banjir saat hujan dan kekeringan saat kemarau.\n2) Tiga langkah pelajar: (a) tidak membuang sampah atau limbah rumah tangga ke sungai/selokan; (b) menghemat penggunaan air (menutup keran selesai dipakai, menyiram tanaman secukupnya); (c) ikut menanam pohon/penghijauan di lingkungan sekolah dan rumah serta mengingatkan teman menjaga kebersihan sungai.","skorMax":4}],"akmStimuli":[{"id":"AKM-1","bab":"Bab 1","judul":"Fakta tentang Laut Indonesia","tipeStimulus":"Teks Informasi Literasi Sains","sumber":"Diadaptasi dari RRI / Erlangga Sprint IPAS Kelas V (Hal. 26)","teks":["Tahukah kamu? Setiap tanggal 2 Juli diperingati sebagai Hari Kelautan Nasional untuk mengingatkan kita tentang pentingnya menjaga laut beserta isinya. Sebagai negara maritim terbesar di dunia, Indonesia memiliki lebih dari 17.000 pulau dengan luas wilayah laut mencapai sekitar 70% dari seluruh wilayah Indonesia dan panjang garis pantai lebih dari 81.000 kilometer.","Salah satu kekayaan laut Indonesia adalah terumbu karang. Indonesia berada di kawasan Segitiga Terumbu Karang bersama Filipina dan Papua Nugini. Luas terumbu karang di Indonesia mencapai lebih dari 51.000 kilometer persegi atau sekitar 18% dari total terumbu karang di dunia, menjadi rumah bagi ribuan jenis ikan dan biota laut.","Selain itu, Indonesia termasuk negara penghasil ikan laut terbesar kedua di dunia setelah Tiongkok. Dari tujuh spesies penyu di dunia, enam di antaranya dapat ditemukan hidup dan bertelur di pantai-pantai Indonesia. Laut Indonesia juga memiliki hutan mangrove (bakau) seluas sekitar 3,2 juta hektare yang sangat berguna untuk menyerap karbon serta melindungi wilayah pantai dari bahaya abrasi."],"infografikStats":[{"label":"Hari Kelautan","val":"2 Juli"},{"label":"Wilayah Laut","val":"±70% (17.000+ pulau)"},{"label":"Garis Pantai","val":"> 81.000 km"},{"label":"Terumbu Karang","val":"> 51.000 km² (18% dunia)"},{"label":"Spesies Penyu","val":"6 dari 7 spesies dunia"},{"label":"Hutan Mangrove","val":"± 3,2 juta hektare"}],"questions":[{"id":"AKM-1A","no":"AKM 1","jenis":"PG","q":"Indonesia dikenal sebagai negara maritim karena memiliki wilayah laut yang sangat luas. Berdasarkan teks di atas, pernyataan berikut yang merupakan ciri negara maritim Indonesia adalah ....","options":{"A":"semua penduduk Indonesia wajib bekerja hanya sebagai nelayan","B":"memiliki wilayah daratan tanpa pulau-pulau kecil","C":"lautnya hanya digunakan sebagai tempat rekreasi wisata semata","D":"memiliki lebih dari 17.000 pulau dan garis pantai lebih dari 81.000 kilometer"},"answer":"D","pembahasan":"Dalam teks disebutkan Indonesia merupakan negara maritim dengan lebih dari 17.000 pulau, sekitar 70% wilayah laut, dan garis pantai >81.000 km."},{"id":"AKM-1B","no":"AKM 2","jenis":"BS","q":"Berdasarkan teks \"Fakta tentang Laut Indonesia\", tentukan apakah pernyataan berikut Benar atau Salah!","rows":[{"code":"a","text":"Indonesia memiliki lebih dari 51.000 km² terumbu karang atau sekitar 18% dari total dunia.","answer":"Benar"},{"code":"b","text":"Semua (ketujuh) jenis penyu yang ada di dunia hanya dapat ditemukan di Indonesia.","answer":"Salah"},{"code":"c","text":"Indonesia menjadi negara penghasil ikan laut terbesar kedua di dunia setelah Tiongkok.","answer":"Benar"},{"code":"d","text":"Hutan mangrove di Indonesia hanya berfungsi sebagai tempat wisata dan tidak mencegah abrasi.","answer":"Salah"}],"pembahasan":"a) Benar (>51.000 km² / 18%). b) Salah (6 dari 7 spesies, bukan semua). c) Benar (terbesar kedua setelah Tiongkok). d) Salah (mangrove menyerap karbon dan melindungi pantai dari abrasi)."},{"id":"AKM-1C","no":"AKM 3","jenis":"URAIAN","q":"Laut Indonesia memiliki banyak terumbu karang yang indah dan hutan mangrove yang luas. Mengapa terumbu karang dan mangrove sangat penting bagi kehidupan laut dan masyarakat pesisir, serta apa dampaknya jika kedua ekosistem tersebut rusak?","kunci":"Terumbu karang menjadi rumah, tempat berlindung, dan tempat berkembang biak berbagai ikan dan biota laut; sementara mangrove melindungi pantai dari abrasi dan menyerap karbon. Jika rusak, ikan dan biota laut kehilangan habitat sehingga populasi ikan menurun, penghasilan nelayan berkurang, dan pantai mudah tergerus abrasi.","skorMax":4}]},{"id":"AKM-2","bab":"Bab 2","judul":"Kawasan Industri Berkelanjutan (Green Industry)","tipeStimulus":"Infografik Data Pembangunan Ekonomi & Lingkungan","sumber":"Diadaptasi dari BP Batam / Erlangga Sprint IPAS Kelas V (Hal. 49)","teks":["Pesatnya pertumbuhan industri membutuhkan pengelolaan yang terencana dan berkelanjutan melalui kawasan industri. Berdasarkan PP No. 24 Tahun 2009, tujuan kawasan industri antara lain: (1) mengendalikan pemanfaatan ruang, (2) meningkatkan pembangunan industri berwawasan lingkungan, (3) mempercepat pertumbuhan industri daerah, (4) meningkatkan daya saing investasi, dan (5) memberikan kepastian lokasi dalam perencanaan lintas sektor.","Kawasan industri modern di Batam Center mulai menerapkan konsep green industry (industri hijau) agar kegiatan ekonomi berjalan selaras dengan kelestarian alam. Pilar-pilar penerapannya meliputi: pengelolaan emisi karbon, penggunaan sumber daya alam yang baik, efisiensi bahan baku dan energi, pengelolaan transportasi industri, pengelolaan sampah/limbah, perbaikan kondisi lingkungan, kestabilan ekonomi, serta penyerapan lapangan kerja masyarakat yang peduli lingkungan."],"infografikStats":[{"label":"Payung Hukum","val":"PP No. 24 Tahun 2009"},{"label":"Fokus Utama","val":"Green Industry & Tata Ruang"},{"label":"Efisiensi","val":"Hemat Bahan Baku & Energi"},{"label":"Lingkungan","val":"Kelola Karbon & Sampah"},{"label":"Sosial Ekonomi","val":"Lapangan Kerja & Investasi"}],"questions":[{"id":"AKM-2A","no":"AKM 4","jenis":"BS","q":"Berdasarkan infografik \"Kawasan Industri Berkelanjutan (Green Industry)\", berilah tanda centang (✓) pada kolom Benar atau Salah!","rows":[{"code":"a","text":"Daya saing investasi sama sekali tidak dipengaruhi oleh pengelolaan kawasan industri.","answer":"Salah"},{"code":"b","text":"Pengelolaan industri modern hanya berfokus pada keuntungan ekonomi tanpa memperhatikan aspek lingkungan.","answer":"Salah"},{"code":"c","text":"Perencanaan kawasan industri membantu koordinasi lintas sektor industri lainnya.","answer":"Benar"},{"code":"d","text":"Pengelolaan industri yang tertata meningkatkan kualitas pembangunan ekonomi daerah.","answer":"Benar"}],"pembahasan":"a) Salah (kawasan industri justru meningkatkan daya saing investasi). b) Salah (konsep green industry mengutamakan wawasan lingkungan). c) Benar. d) Benar."},{"id":"AKM-2B","no":"AKM 5","jenis":"MENJODOHKAN","q":"Pasangkan aspek pengelolaan kawasan industri di kolom kiri dengan tujuan yang tepat di kolom kanan!","leftItems":[{"id":"1","text":"Penggunaan sumber daya alam yang baik"},{"id":"2","text":"Penggunaan transportasi industri yang efisien"},{"id":"3","text":"Efisiensi penggunaan bahan baku"},{"id":"4","text":"Penyediaan lapangan kerja masyarakat"}],"rightOptions":[{"id":"A","text":"Mengurangi angka pengangguran masyarakat"},{"id":"B","text":"Pelestarian sumber daya alam agar tidak cepat habis"},{"id":"C","text":"Mempermudah laju pendistribusian barang"},{"id":"D","text":"Meminimalkan pemakaian sumber daya secara berlebih"}],"answerMap":{"1":"B","2":"C","3":"D","4":"A"},"pembahasan":"1→B (SDA lestari), 2→C (laju distribusi lancar), 3→D (cegah pemborosan bahan baku), 4→A (kurangi pengangguran)."},{"id":"AKM-2C","no":"AKM 6","jenis":"URAIAN","q":"Berdasarkan infografik tersebut, kerja sama antarsektor dan penerapan green industry merupakan dua poin penting agar kawasan industri berkelanjutan dapat berjalan baik. Apakah kamu setuju dengan pernyataan tersebut? Jelaskan alasanmu!","kunci":"Setuju. Kerja sama antarsektor memastikan perencanaan tata ruang, distribusi, dan pengolahan limbah terintegrasi dengan baik; sedangkan penerapan green industry menjaga lingkungan tetap bersih, hemat energi, dan mencegah pencemaran sehingga ekonomi daerah dapat tumbuh jangka panjang.","skorMax":4}]},{"id":"AKM-3","bab":"Bab 3","judul":"Taman Nasional Lorentz, Kawasan Konservasi Terbesar di Asia Tenggara","tipeStimulus":"Infografik Konservasi Ekosistem & Keanekaragaman Hayati","sumber":"Diadaptasi dari IndonesiaBaik.id / Erlangga Sprint IPAS Kelas V (Hal. 73)","teks":["Taman Nasional (TN) Lorentz terletak di Provinsi Papua, Indonesia, dan ditetapkan UNESCO sebagai Situs Warisan Dunia pada tahun 1999 setelah didirikan pada tahun 1997. Nama taman nasional ini diambil dari ahli biologi Belanda, Hendrikus Albertus Lorentz.","Memiliki luas mencapai 2,5 juta hektare (setara 37 kali luas Kota Jakarta), TN Lorentz membentang sejauh 150 km dari puncak bersalju Pegunungan Cartenz di utara hingga batas tepi Laut Arafura di selatan. Kawasan ini menjadi kawasan konservasi terluas dengan ekosistem terlengkap di Asia Pasifik.","Ciri khas faunanya sangat beragam, mulai dari penemuan baru Kanguru Pohon Dingiso, 2 jenis kasuari, cenderawasih ekor panjang, puyuh salju, babi duri moncong panjang & pendek, hingga 4 jenis kuskus."],"infografikStats":[{"label":"Berdiri / UNESCO","val":"1997 / Warisan Dunia 1999"},{"label":"Luas Wilayah","val":"2,5 Juta Ha (37× Jakarta)"},{"label":"Bentangan","val":"150 km (Cartenz – Arafura)"},{"label":"Fauna Khas","val":"Dingiso, Kasuari, Cenderawasih, Kuskus"},{"label":"Keunggulan","val":"Ekosistem Terlengkap Asia Pasifik"}],"questions":[{"id":"AKM-3A","no":"AKM 7","jenis":"PGK","q":"Berdasarkan infografik Taman Nasional Lorentz di atas, berilah tanda centang (✓) pada pernyataan-pernyataan yang BENAR! (Jawaban benar dapat lebih dari satu)","options":[{"id":"A","text":"Taman Nasional Lorentz memiliki keanekaragaman ekosistem sangat lengkap dari pegunungan salju hingga pesisir laut."},{"id":"B","text":"Taman Nasional Lorentz hanya memiliki satu jenis ekosistem saja, yaitu padang rumput."},{"id":"C","text":"Taman Nasional Lorentz didirikan pada tahun 1997 dan ditetapkan sebagai Situs Warisan Dunia UNESCO pada tahun 1999."},{"id":"D","text":"Fauna khas kawasan ini antara lain kanguru pohon Dingiso, cenderawasih, kasuari, dan puyuh salju."}],"answers":["A","C","D"],"pembahasan":"Pernyataan A, C, dan D sesuai dengan fakta pada infografik. Pernyataan B salah karena ekosistem TN Lorentz sangat lengkap (puncak salju hingga laut)."},{"id":"AKM-3B","no":"AKM 8","jenis":"MENJODOHKAN","q":"Pasangkan keterangan fakta di sebelah kiri dengan kategori informasi yang sesuai di sebelah kanan!","leftItems":[{"id":"1","text":"Terbentang dari Pegunungan Cartenz hingga Laut Arafura (150 km)"},{"id":"2","text":"Situs Warisan Dunia sejak tahun 1999"},{"id":"3","text":"Kasuari, cenderawasih ekor panjang, dan puyuh salju"},{"id":"4","text":"Provinsi Papua, Indonesia"}],"rightOptions":[{"id":"A","text":"Letak geografis kawasan"},{"id":"B","text":"Fauna khas"},{"id":"C","text":"Jarak bentangan kawasan"},{"id":"D","text":"Status pengakuan UNESCO"}],"answerMap":{"1":"C","2":"D","3":"B","4":"A"},"pembahasan":"1→C (jarak bentangan 150 km), 2→D (status UNESCO 1999), 3→B (fauna khas), 4→A (letak geografis Papua)."},{"id":"AKM-3C","no":"AKM 9","jenis":"URAIAN","q":"Menurutmu, upaya apa saja yang dapat dilakukan oleh pemerintah maupun masyarakat Indonesia (termasuk pelajar) untuk menjaga kelestarian Taman Nasional Lorentz dan satwa endemik di dalamnya?","kunci":"Tidak melakukan perburuan liar maupun penebangan hutan ilegal; mendukung pengawasan kawasan konservasi; menjaga kebersihan saat berkunjung ke wisata alam; tidak memperjualbelikan satwa dilindungi; serta mengedukasi masyarakat tentang pentingnya kelestarian ekosistem Papua.","skorMax":4}]},{"id":"AKM-4","bab":"Bab 4","judul":"Embung Desa, Solusi Krisis Air di Desa","tipeStimulus":"Infografik Pemanfaatan & Pengelolaan Sumber Daya Air","sumber":"Diadaptasi dari IndonesiaBaik.id / Erlangga Sprint IPAS Kelas V (Hal. 93)","teks":["Embung desa adalah bangunan cekungan penampung air yang digunakan untuk mengatur dan menampung suplai aliran air hujan sekaligus meningkatkan kualitas air di badan air terkait (sungai atau danau). Pemerintah menargetkan pembangunan 30.000 embung desa dengan dana desa (per Maret 2017 telah terbangun 686 unit).","Ciri-ciri desa yang memerlukan embung desa antara lain: tidak memiliki jaringan irigasi teknis, sering mengalami kekeringan lahan, memiliki komoditas pertanian unggulan, serta sumber air minum warga berasal dari air hujan dan mata air.","Manfaat embung desa bagi masyarakat meliputi: tersedianya suplai irigasi lahan pertanian, berkembangnya budi daya kolam ikan, tumbuhnya budaya gotong royong dalam pengelolaan desa, peningkatan hasil pertanian dan peternakan, hingga memungkinkan petani memanen hasil pertanian 2–3 kali dalam setahun."],"infografikStats":[{"label":"Fungsi Embung","val":"Tampung Air Hujan & Irigasi"},{"label":"Target Nasional","val":"30.000 Embung Desa"},{"label":"Ciri Desa Butuh","val":"Tanpa Irigasi & Rawan Kering"},{"label":"Panen Pertanian","val":"Bisa 2–3 Kali Setahun"},{"label":"Manfaat Tambahan","val":"Kolam Ikan & Gotong Royong"}],"questions":[{"id":"AKM-4A","no":"AKM 10","jenis":"PG","q":"Embung desa sangat membantu menjaga ketersediaan air di pedesaan. Berdasarkan bacaan infografik tersebut, berikut ini yang BUKAN merupakan ciri desa yang sangat memerlukan pembangunan embung desa adalah desa yang ....","options":{"A":"belum memiliki jaringan irigasi yang memadai","B":"sering mengalami kekeringan lahan saat kemarau","C":"memiliki komoditas pertanian masyarakat","D":"sudah memiliki sistem irigasi teknis yang sangat baik dan lancar sepanjang tahun"},"answer":"D","pembahasan":"Ciri desa yang memerlukan embung adalah belum memiliki jaringan irigasi, mengalami kekeringan, memiliki komoditas pertanian, dan mengandalkan air hujan/mata air."},{"id":"AKM-4B","no":"AKM 11","jenis":"BS","q":"Berdasarkan informasi tentang manfaat embung desa, tentukan apakah pernyataan berikut Benar atau Salah!","rows":[{"code":"a","text":"Embung desa menjadi sumber suplai air irigasi bagi lahan pertanian desa.","answer":"Benar"},{"code":"b","text":"Adanya embung desa dapat meningkatkan hasil pertanian hingga petani dapat panen 2–3 kali dalam setahun.","answer":"Benar"},{"code":"c","text":"Pembangunan embung desa justru membuat warga desa makin kesulitan memperoleh suplai air bersih.","answer":"Salah"},{"code":"d","text":"Embung desa dapat mendukung berkembangnya budi daya kolam ikan serta peternakan warga.","answer":"Benar"}],"pembahasan":"a) Benar, b) Benar, c) Salah (embung membantu mengatasi kesulitan suplai air), d) Benar."},{"id":"AKM-4C","no":"AKM 12","jenis":"URAIAN","q":"Bayangkan kamu tinggal di sebuah desa pertanian yang tidak memiliki embung desa sehingga saat kemarau para petani gagal mengairi sawahnya. Jelaskan bagaimana cara kerja embung desa dalam mengatasi krisis air tersebut dan apa yang dapat kamu lakukan bersama warga agar cadangan air desa tetap terjaga!","kunci":"Embung desa menampung dan menyimpan kelebihan air hujan saat musim penghujan agar tidak langsung terbuang, lalu mengalirkannya secara teratur untuk irigasi pertanian, peternakan, dan kebutuhan air saat musim kemarau. Langkah yang dapat dilakukan warga: bergotong royong membangun/merawat embung atau biopori, menjaga kebersihan air embung dari sampah, menanam pohon di sekitar sumber air, serta menghemat air.","skorMax":4}]}],"hotsQuestions":[{"no":"HOTS 1","bab":"Bab 1 & Bab 2","level":"C4 (Menganalisis)","judul":"Hubungan Tempat Tinggal, Pekerjaan, dan Lingkungan Pesisir","stimulus":"Rani tinggal di desa pesisir yang dekat dengan laut. Ayahnya bekerja sebagai nelayan yang setiap pagi pergi melaut, sedangkan ibunya mengolah hasil tangkapan laut untuk dijual di pasar tradisional. Saat liburan sekolah, Rani berkunjung ke rumah neneknya di daerah pegunungan. Di sana, ia melihat hamparan sawah bertingkat, kebun sayur, serta banyak warga yang bekerja sebagai petani ladang.","subQuestions":[{"code":"a","text":"Berdasarkan cerita Rani tersebut, apa yang dapat kamu simpulkan mengenai hubungan antara letak/kondisi geografis tempat tinggal dengan jenis pekerjaan masyarakat? Jelaskan alasanmu!"},{"code":"b","text":"Jika laut di desa Rani tercemar sampah plastik dan limbah minyak kapal, bagaimana dampaknya terhadap mata pencarian keluarga Rani? Tuliskan 3 cara menjaga kelestarian lingkungan laut agar ekonomi warga pesisir tetap berkelanjutan!"}],"kunci":"a) Kondisi geografis tempat tinggal sangat memengaruhi mata pencarian masyarakat karena warga beradaptasi memanfaatkan sumber daya alam yang tersedia di sekitarnya (di pesisir menjadi nelayan/pengolah hasil laut; di pegunungan bertani sayur/padi).\nb) Pencemaran laut mengurangi hasil tangkapan ikan sehingga pendapatan nelayan dan pengolah hasil laut menurun. Cara menjaga kelestarian laut: (1) tidak membuang sampah ke pantai/laut, (2) melarang penangkapan ikan dengan bom atau racun, (3) melestarikan hutan mangrove dan terumbu karang."},{"no":"HOTS 2","bab":"Bab 2","level":"C5–C6 (Mengevaluasi & Merancang)","judul":"Teknologi Pertanian Modern & Daya Saing Produk Lokal","stimulus":"Kasus A: Seiring perkembangan zaman, petani di suatu desa mulai menggunakan teknologi drone untuk menyemprotkan pupuk cair dan memantau pertumbuhan tanaman padi secara cepat.\nKasus B: Di sisi lain, Toni memiliki usaha kecil makanan tradisional lokal, sedangkan Laras tinggal di desa penghasil kain tenun khas. Keduanya menghadapi tantangan karena generasi muda lebih tertarik produk cepat saji dan pakaian modern dari luar daerah.","svgId":"droneSawah","subQuestions":[{"code":"a","text":"Jelaskan dampak positif penggunaan teknologi drone bagi kegiatan ekonomi petani desa, serta sebutkan risiko yang mungkin muncul jika petani terlalu bergantung pada teknologi berbiaya mahal!"},{"code":"b","text":"Rancanglah 2 strategi kreatif yang dapat dilakukan Toni dan Laras agar makanan lokal serta kain tenun desa tetap diminati dan mampu bersaing di era modern!"}],"kunci":"a) Dampak positif: pekerjaan petani lebih cepat, efisien, hemat tenaga, dan hasil panen meningkat. Risiko ketergantungan teknologi mahal: biaya perawatan/sewa tinggi sehingga memberatkan petani kecil dan berisiko menggantikan tenaga kerja buruh tani jika tidak diimbangi pelatihan.\nb) Strategi: (1) berinovasi pada kemasan yang higienis/menarik serta desain motif tenun yang sesuai selera generasi muda tanpa meninggalkan ciri khas; (2) memanfaatkan promosi digital (media sosial/toko online), pameran budaya, dan bekerja sama dengan wisata daerah."},{"no":"HOTS 3","bab":"Bab 3","level":"C4–C5 (Menganalisis Jaring-Jaring Makanan & Deforestasi)","judul":"Ketidakseimbangan Ekosistem Akibat Perburuan & Penebangan Pohon","stimulus":"Perhatikan jaring-jaring makanan berikut pada suatu ekosistem ladang & hutan:\n• Padi/Rumput dimakan oleh Burung Pipit, Kelinci, dan Belalang Sembah.\n• Belalang Sembah dimakan oleh Katak.\n• Burung Pipit dan Kelinci dimakan oleh Ular dan Burung Elang.\n• Katak dimakan oleh Burung Elang.","svgId":"jaringHots","subQuestions":[{"code":"a","text":"Sebutkan organisme yang berperan sebagai produsen, konsumen tingkat I, dan predator puncak dalam jaring-jaring makanan tersebut!"},{"code":"b","text":"Apa yang akan terjadi pada keseimbangan rantai makanan apabila populasi kelinci menurun drastis karena banyak diburu manusia untuk dijadikan hewan peliharaan?"},{"code":"c","text":"Jika pohon-pohon di hutan sekitar ladang ditebang secara liar sehingga burung pemakan serangga berpindah ke daerah lain, jelaskan dampak yang terjadi pada populasi serangga dan hasil pertanian warga!"}],"kunci":"a) Produsen: Padi/Rumput; Konsumen I: Burung Pipit, Kelinci, Belalang Sembah; Predator puncak: Burung Elang (dan Ular sebagai konsumen sekunder/tersier).\nb) Jika kelinci menurun drastis, ular dan elang akan lebih banyak memangsa burung pipit atau katak sehingga populasi burung pipit dan katak ikut tertekan/menurun, sementara rumput/padi relatif bertambah.\nc) Jika burung pemakan serangga berpindah karena kehilangan habitat pohon, populasi serangga tidak terkendali (meningkat pesat) dan berisiko menjadi hama yang merusak tanaman pertanian warga."},{"no":"HOTS 4","bab":"Bab 3 & Bab 4","level":"C4–C6 (Menganalisis Pencemaran & Merumuskan Solusi)","judul":"Fenomena Blooming Algae di Danau Akibat Limbah Pertanian","stimulus":"Di sebuah danau dekat lahan pertanian, terjadi peningkatan populasi alga (blooming algae) secara tiba-tiba yang membuat permukaan air danau tertutup lapisan hijau pekat. Peristiwa ini terjadi akibat masuknya limpasan limbah pupuk kimia dari pertanian serta limbah pabrik di sekitar danau. Tidak lama kemudian, kadar oksigen di dalam air menurun drastis dan terjadi kematian massal ikan-ikan di danau.","subQuestions":[{"code":"a","text":"Analisislah mengapa peningkatan populasi alga secara berlebihan justru menyebabkan penurunan kadar oksigen terlarut dan kematian massal ikan di danau tersebut!"},{"code":"b","text":"Rumuskan 3 solusi konkret yang dapat dilakukan petani, pengelola pabrik, dan masyarakat agar ekosistem danau kembali seimbang dan bersih!"}],"kunci":"a) Alga yang tumbuh sangat padat menutupi permukaan air sehingga menghalangi masuknya cahaya matahari untuk fotosintesis tumbuhan air di dasar danau; selain itu, ketika alga-alga tersebut mati dalam jumlah besar, proses pembusukan oleh bakteri pengurai menghabiskan banyak oksigen terlarut di air, sehingga ikan kekurangan oksigen dan mati.\nb) Solusi: (1) mengurangi penggunaan pupuk kimia berlebihan dan beralih ke pupuk organik ramah lingkungan; (2) mewajibkan pabrik mengolah limbahnya melalui IPAL sebelum dibuang; (3) membersihkan eceng gondok/alga berlebih dan menanam vegetasi penyaring di tepi danau."},{"no":"HOTS 5","bab":"Bab 4","level":"C5–C6 (Mengevaluasi & Merancang Aksi Pelestarian Air)","judul":"Krisis Air Waduk Kota Harapan & Proyek Penghijauan Desa","stimulus":"Di Kota Harapan, pemerintah membangun waduk besar untuk menampung air hujan guna mengairi sawah, memasok air bersih rumah warga, serta menggerakkan turbin PLTA. Namun, akhir-akhir ini permukaan air waduk menyusut tajam akibat musim kemarau panjang dan banyaknya warga yang membuang sampah serta limbah deterjen ke saluran air menuju waduk.","subQuestions":[{"code":"a","text":"Menurutmu, apa saja dampak serius bagi kehidupan masyarakat Kota Harapan apabila air waduk terus berkurang dan kualitas airnya menurun?"},{"code":"b","text":"Rancanglah sebuah rencana kegiatan penghijauan dan pelestarian air yang dapat dilakukan oleh penduduk desa bersama anak-anak sekolah agar pasokan air waduk tetap bersih dan tidak mengalami kekeringan saat musim kemarau!"}],"kunci":"a) Dampak: (1) pasokan listrik dari PLTA terganggu atau terjadi pemadaman; (2) sawah petani kekurangan air irigasi sehingga panen menurun; (3) warga kekurangan air bersih dan berisiko terserang penyakit akibat air tercemar sampah/deterjen.\nb) Rencana aksi: (1) warga melakukan penanaman pohon/reboisasi di daerah hulu dan sekitar waduk, membuat lubang biopori/sumur resapan, serta kerja bakti membersihkan saluran air; (2) anak sekolah dapat menghemat air di sekolah/rumah, membuang sampah pada tempatnya, menanam bibit pohon dalam program sekolah hijau, serta membuat poster ajakan menjaga waduk."}],"kisiKisiTable":[{"no":1,"bab":"BAB 1 — Letak dan Keistimewaan Indonesia","hal":"3–4","indikator":"Siswa dapat mengetahui letak geografis Indonesia (daratan dan perairan)","sebaran":"PG 1, 2 | AKM 1, 2 | HOTS 1"},{"no":2,"bab":"BAB 1 — Letak dan Keistimewaan Indonesia","hal":"17–19","indikator":"Siswa dapat mengidentifikasi perjuangan rakyat Indonesia melawan penjajah","sebaran":"PG 3, 4 | Isian 32"},{"no":3,"bab":"BAB 1 — Letak dan Keistimewaan Indonesia","hal":"20–21","indikator":"Siswa dapat menjelaskan negara Indonesia sebagai negara maritim dan agraris","sebaran":"PG 5, 6, 7 | Isian 31 | Esai 41 | AKM 1–3"},{"no":4,"bab":"BAB 2 — Majulah Daerahku","hal":"33–36","indikator":"Siswa dapat membedakan proses kegiatan ekonomi (produksi, distribusi, konsumsi)","sebaran":"PG 8, 9 | Isian 33 | Esai 42"},{"no":5,"bab":"BAB 2 — Majulah Daerahku","hal":"37–41","indikator":"Siswa dapat mengidentifikasi kegiatan ekonomi di daerahku","sebaran":"PG 10–14 | Isian 34 | Esai 42 | AKM 4–6 | HOTS 1, 2"},{"no":6,"bab":"BAB 3 — Harmoni dalam Ekosistem","hal":"55–58","indikator":"Siswa dapat menjelaskan pengertian ekosistem dan komponen ekosistem","sebaran":"PG 15, 16, 17 | Isian 35, 36 | AKM 7, 8"},{"no":7,"bab":"BAB 3 — Harmoni dalam Ekosistem","hal":"59–70","indikator":"Siswa dapat memahami rantai makanan pada ekosistem","sebaran":"PG 18–22 | Isian 37 | Esai 43 | AKM 7–9 | HOTS 3, 4"},{"no":8,"bab":"BAB 4 — Air sebagai Sumber Energi","hal":"78–80","indikator":"Siswa dapat menjelaskan pentingnya air serta peran air dalam kehidupan","sebaran":"PG 23, 24 | Isian 38 | Esai 44"},{"no":9,"bab":"BAB 4 — Air sebagai Sumber Energi","hal":"82–85","indikator":"Siswa dapat memahami ketersediaan dan pemanfaatan energi air","sebaran":"PG 25, 26 | Isian 39, 40 | AKM 10–12"},{"no":10,"bab":"BAB 4 — Air sebagai Sumber Energi","hal":"86–91","indikator":"Dampak kegiatan manusia terhadap sumber energi air dan menjaga kelestariannya","sebaran":"PG 27–30 | Esai 44, 45 | AKM 12 | HOTS 4, 5"}]};
+    const STORAGE_KEY = "ipas_k5_alfikri_state_v1";
+
+    // SVG Ilustrasi Edukatif
+    const SVGS = {
+      pasar: `
+        <svg viewBox="0 0 640 165" width="560" aria-label="Ilustrasi Pelaku Ekonomi di Pasar">
+          <rect x="0" y="0" width="640" height="165" rx="12" fill="#f8fafc"/>
+          <!-- Produsen -->
+          <rect x="20" y="28" width="155" height="108" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="97" y="58" text-anchor="middle" font-size="13" font-weight="800" fill="#166534">PRODUSEN</text>
+          <text x="97" y="82" text-anchor="middle" font-size="26">🌾🥬</text>
+          <text x="97" y="106" text-anchor="middle" font-size="11.5" fill="#1e293b">Petani / Pengrajin</text>
+          <text x="97" y="122" text-anchor="middle" font-size="11" fill="#475569">Menghasilkan barang</text>
+          <!-- Arrow 1 -->
+          <path d="M180 82 L228 82" stroke="#0f766e" stroke-width="3" marker-end="url(#arr)"/>
+          <!-- Distributor -->
+          <rect x="235" y="22" width="170" height="120" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+          <text x="320" y="50" text-anchor="middle" font-size="13" font-weight="800" fill="#92400e">PASAR / PEDAGANG</text>
+          <text x="320" y="78" text-anchor="middle" font-size="26">🏪🧺</text>
+          <text x="320" y="104" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">Peran: ? ? ?</text>
+          <text x="320" y="121" text-anchor="middle" font-size="11" fill="#475569">Menjajakan hasil panen</text>
+          <!-- Arrow 2 -->
+          <path d="M410 82 L458 82" stroke="#0f766e" stroke-width="3" marker-end="url(#arr)"/>
+          <!-- Konsumen -->
+          <rect x="465" y="28" width="155" height="108" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="542" y="58" text-anchor="middle" font-size="13" font-weight="800" fill="#1e40af">KONSUMEN</text>
+          <text x="542" y="82" text-anchor="middle" font-size="26">🛒👨‍👩‍👧</text>
+          <text x="542" y="106" text-anchor="middle" font-size="11.5" fill="#1e293b">Pembeli / Warga</text>
+          <text x="542" y="122" text-anchor="middle" font-size="11" fill="#475569">Menggunakan barang</text>
+          <defs>
+            <marker id="arr" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L8,3 z" fill="#0f766e"/>
+            </marker>
+          </defs>
+        </svg>`,
+      jaringSawah: `
+        <svg viewBox="0 0 640 235" width="580" aria-label="Diagram Jaring-Jaring Makanan Sawah">
+          <defs>
+            <marker id="arrowG" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L8,3 z" fill="#15803d"/>
+            </marker>
+          </defs>
+          <rect x="0" y="0" width="640" height="235" rx="12" fill="#f0fdf4"/>
+          <text x="320" y="22" text-anchor="middle" font-size="13" font-weight="800" fill="#166534">Jaring-Jaring Makanan Ekosistem Sawah</text>
+          <!-- Nodes -->
+          <rect x="22" y="92" width="96" height="50" rx="10" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/>
+          <text x="70" y="114" text-anchor="middle" font-size="12.5" font-weight="800" fill="#14532d">🌾 Padi</text>
+          <text x="70" y="131" text-anchor="middle" font-size="10" fill="#166534">(Produsen)</text>
+
+          <rect x="172" y="42" width="110" height="46" rx="10" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+          <text x="227" y="69" text-anchor="middle" font-size="12.5" font-weight="700" fill="#713f12">🦗 Belalang</text>
+
+          <rect x="172" y="146" width="110" height="46" rx="10" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+          <text x="227" y="173" text-anchor="middle" font-size="12.5" font-weight="700" fill="#78350f">🐭 Tikus</text>
+
+          <rect x="338" y="42" width="104" height="46" rx="10" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+          <text x="390" y="69" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7c2d12">🐸 Katak</text>
+
+          <rect x="338" y="146" width="104" height="46" rx="10" fill="#fecaca" stroke="#dc2626" stroke-width="2"/>
+          <text x="390" y="173" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7f1d1d">🐍 Ular</text>
+
+          <rect x="498" y="92" width="118" height="50" rx="10" fill="#e9d5ff" stroke="#7c3aed" stroke-width="2"/>
+          <text x="557" y="114" text-anchor="middle" font-size="12.5" font-weight="800" fill="#4c1d95">🦅 Elang</text>
+          <text x="557" y="131" text-anchor="middle" font-size="10" fill="#5b21b6">(Predator Puncak)</text>
+
+          <!-- Arrows -->
+          <path d="M118 106 L168 70" stroke="#15803d" stroke-width="2.2" marker-end="url(#arrowG)"/>
+          <path d="M118 128 L168 164" stroke="#15803d" stroke-width="2.2" marker-end="url(#arrowG)"/>
+          <path d="M227 88 L227 141" stroke="#15803d" stroke-width="2.2" marker-end="url(#arrowG)"/>
+          <path d="M282 65 L333 65" stroke="#15803d" stroke-width="2.2" marker-end="url(#arrowG)"/>
+          <path d="M282 169 L333 169" stroke="#15803d" stroke-width="2.2" marker-end="url(#arrowG)"/>
+          <path d="M390 88 L390 141" stroke="#15803d" stroke-width="2.2" marker-end="url(#arrowG)"/>
+          <path d="M442 160 L496 125" stroke="#15803d" stroke-width="2.2" marker-end="url(#arrowG)"/>
+          <path d="M282 152 Q 395 102 494 114" fill="none" stroke="#15803d" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrowG)"/>
+        </svg>`,
+      jaringLaut: `
+        <svg viewBox="0 0 640 220" width="580" aria-label="Diagram Jaring-Jaring Makanan Laut">
+          <defs>
+            <marker id="arrowB" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L8,3 z" fill="#0369a1"/>
+            </marker>
+          </defs>
+          <rect x="0" y="0" width="640" height="220" rx="12" fill="#f0f9ff"/>
+          <text x="320" y="22" text-anchor="middle" font-size="13" font-weight="800" fill="#0c4a6e">Jaring-Jaring Makanan Ekosistem Laut</text>
+
+          <rect x="20" y="88" width="110" height="48" rx="10" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/>
+          <text x="75" y="109" text-anchor="middle" font-size="12" font-weight="800" fill="#14532d">🌿 Rumput Laut</text>
+          <text x="75" y="125" text-anchor="middle" font-size="10" fill="#166534">(Produsen)</text>
+
+          <rect x="175" y="44" width="108" height="44" rx="10" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+          <text x="229" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#7c2d12">🦀 Kepiting</text>
+
+          <rect x="175" y="138" width="108" height="44" rx="10" fill="#fbcfe8" stroke="#db2777" stroke-width="2"/>
+          <text x="229" y="164" text-anchor="middle" font-size="12" font-weight="700" fill="#831843">🦑 Cumi-cumi</text>
+
+          <rect x="335" y="44" width="112" height="44" rx="10" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+          <text x="391" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">🐧 Penguin</text>
+
+          <rect x="335" y="138" width="112" height="44" rx="10" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+          <text x="391" y="164" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">🦭 Anjing Laut</text>
+
+          <rect x="498" y="88" width="120" height="48" rx="10" fill="#c7d2fe" stroke="#3730a3" stroke-width="2"/>
+          <text x="558" y="109" text-anchor="middle" font-size="12" font-weight="800" fill="#1e1b4b">🐋 Paus Orca</text>
+          <text x="558" y="125" text-anchor="middle" font-size="10" fill="#312e81">(Konsumen Akhir)</text>
+
+          <path d="M130 100 L171 72" stroke="#0369a1" stroke-width="2.2" marker-end="url(#arrowB)"/>
+          <path d="M130 124 L171 154" stroke="#0369a1" stroke-width="2.2" marker-end="url(#arrowB)"/>
+          <path d="M283 66 L331 66" stroke="#0369a1" stroke-width="2.2" marker-end="url(#arrowB)"/>
+          <path d="M283 145 L335 84" stroke="#0369a1" stroke-width="2.2" marker-end="url(#arrowB)"/>
+          <path d="M283 160 L331 160" stroke="#0369a1" stroke-width="2.2" marker-end="url(#arrowB)"/>
+          <path d="M391 88 L391 134" stroke="#0369a1" stroke-width="2.2" marker-end="url(#arrowB)"/>
+          <path d="M447 72 L496 102" stroke="#0369a1" stroke-width="2.2" marker-end="url(#arrowB)"/>
+          <path d="M447 154 L496 124" stroke="#0369a1" stroke-width="2.2" marker-end="url(#arrowB)"/>
+        </svg>`,
+      siklusAir: `
+        <svg viewBox="0 0 640 190" width="560" aria-label="Diagram Siklus Air">
+          <defs>
+            <marker id="arrW" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L8,3 z" fill="#0284c7"/>
+            </marker>
+          </defs>
+          <rect x="0" y="0" width="640" height="190" rx="12" fill="#e0f2fe"/>
+          <circle cx="72" cy="44" r="24" fill="#facc15"/>
+          <text x="72" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#854d0e">☀️ Panas Matahari</text>
+          <!-- Awan -->
+          <rect x="235" y="20" width="170" height="44" rx="20" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+          <text x="320" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">☁️ Kondensasi (Awan)</text>
+          <!-- Laut & Tanah -->
+          <rect x="20" y="132" width="190" height="44" rx="8" fill="#38bdf8"/>
+          <text x="115" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="#0c4a6e">🌊 Air Laut / Sungai</text>
+          <rect x="235" y="132" width="385" height="44" rx="8" fill="#a7f3d0" stroke="#059669" stroke-width="1.5"/>
+          <text x="428" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">🌱 Tanah &amp; Pori Tanah (Infiltrasi → Air Tanah / ?)</text>
+          <text x="428" y="168" text-anchor="middle" font-size="10.5" fill="#047857">Air meresap lalu dapat muncul kembali ke permukaan</text>
+          <!-- Panah -->
+          <path d="M135 128 L230 50" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="4,3" marker-end="url(#arrW)"/>
+          <text x="165" y="76" font-size="11" font-weight="700" fill="#0369a1">Evaporasi</text>
+          <path d="M365 66 L415 126" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arrW)"/>
+          <text x="428" y="96" font-size="11" font-weight="700" fill="#0369a1">🌧️ Presipitasi (Hujan)</text>
+        </svg>`,
+      droneSawah: `
+        <svg viewBox="0 0 600 155" width="540" aria-label="Ilustrasi Drone Pertanian di Sawah">
+          <rect x="0" y="0" width="600" height="155" rx="12" fill="#ecfeff"/>
+          <rect x="0" y="102" width="600" height="53" fill="#86efac"/>
+          <text x="300" y="134" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">🌾🌾🌾 Lahan Pertanian Padi Desa 🌾🌾🌾</text>
+          <!-- Drone -->
+          <line x1="255" y1="45" x2="345" y2="45" stroke="#0f172a" stroke-width="4"/>
+          <rect x="282" y="37" width="36" height="16" rx="5" fill="#1d4ed8"/>
+          <circle cx="255" cy="45" r="14" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="4,3"/>
+          <circle cx="345" cy="45" r="14" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="4,3"/>
+          <path d="M292 55 L280 94 M300 55 L300 94 M308 55 L320 94" stroke="#0284c7" stroke-width="2" stroke-dasharray="3,3"/>
+          <text x="300" y="20" text-anchor="middle" font-size="12" font-weight="800" fill="#0c4a6e">🚁 Teknologi Drone Penyemprot &amp; Pemantau Tanaman</text>
+        </svg>`,
+      jaringHots: `
+        <svg viewBox="0 0 640 230" width="580" aria-label="Jaring-Jaring Makanan Kasus HOTS 3">
+          <defs>
+            <marker id="arrR" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L8,3 z" fill="#b91c1c"/>
+            </marker>
+          </defs>
+          <rect x="0" y="0" width="640" height="230" rx="12" fill="#fff5f5"/>
+          <text x="320" y="22" text-anchor="middle" font-size="13" font-weight="800" fill="#991b1b">Jaring-Jaring Makanan Ekosistem Ladang &amp; Hutan</text>
+
+          <rect x="20" y="92" width="108" height="48" rx="10" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/>
+          <text x="74" y="114" text-anchor="middle" font-size="12" font-weight="800" fill="#14532d">🌾 Padi / Rumput</text>
+          <text x="74" y="130" text-anchor="middle" font-size="10" fill="#166534">Produsen</text>
+
+          <rect x="176" y="34" width="124" height="40" rx="9" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+          <text x="238" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="#713f12">🐦 Burung Pipit</text>
+
+          <rect x="176" y="96" width="124" height="40" rx="9" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+          <text x="238" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">🐇 Kelinci</text>
+
+          <rect x="176" y="158" width="124" height="40" rx="9" fill="#d9f99d" stroke="#65a30d" stroke-width="2"/>
+          <text x="238" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="#365314">🦗 Belalang Sembah</text>
+
+          <rect x="354" y="64" width="104" height="42" rx="9" fill="#fecaca" stroke="#dc2626" stroke-width="2"/>
+          <text x="406" y="89" text-anchor="middle" font-size="12" font-weight="700" fill="#7f1d1d">🐍 Ular</text>
+
+          <rect x="354" y="158" width="104" height="40" rx="9" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+          <text x="406" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="#7c2d12">🐸 Katak</text>
+
+          <rect x="506" y="96" width="114" height="48" rx="10" fill="#e9d5ff" stroke="#7c3aed" stroke-width="2"/>
+          <text x="563" y="117" text-anchor="middle" font-size="12" font-weight="800" fill="#4c1d95">🦅 Burung Elang</text>
+          <text x="563" y="133" text-anchor="middle" font-size="10" fill="#5b21b6">Predator Puncak</text>
+
+          <path d="M128 102 L172 60" stroke="#b91c1c" stroke-width="2" marker-end="url(#arrR)"/>
+          <path d="M128 116 L172 116" stroke="#b91c1c" stroke-width="2" marker-end="url(#arrR)"/>
+          <path d="M128 130 L172 172" stroke="#b91c1c" stroke-width="2" marker-end="url(#arrR)"/>
+          <path d="M300 58 L350 78" stroke="#b91c1c" stroke-width="2" marker-end="url(#arrR)"/>
+          <path d="M300 112 L350 92" stroke="#b91c1c" stroke-width="2" marker-end="url(#arrR)"/>
+          <path d="M300 178 L350 178" stroke="#b91c1c" stroke-width="2" marker-end="url(#arrR)"/>
+          <path d="M458 88 L504 112" stroke="#b91c1c" stroke-width="2" marker-end="url(#arrR)"/>
+          <path d="M300 122 L502 122" stroke="#b91c1c" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrR)"/>
+          <path d="M458 172 L506 132" stroke="#b91c1c" stroke-width="2" marker-end="url(#arrR)"/>
+        </svg>`
+    };
+
+    let state = loadState();
+    let timerSeconds = 60 * 60;
+    let timerInterval = null;
+    let teacherUnlocked = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : { pg: {}, isian: {}, esai: {}, akm: {}, hots: {}, name: "", cls: "V (Lima)", absen: "" };
+      } catch {
+        return { pg: {}, isian: {}, esai: {}, akm: {}, hots: {}, name: "", cls: "V (Lima)", absen: "" };
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      updateProgress();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function normalizeText(str) {
+      return String(str || "").trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    function renderAll() {
+      document.getElementById("student-name").value = state.name || "";
+      document.getElementById("student-class").value = state.cls || "V (Lima)";
+      document.getElementById("student-absen").value = state.absen || "";
+      renderPG();
+      renderIsian();
+      renderEsai();
+      renderAKM();
+      renderHOTS();
+      renderKisi();
+      updateProgress();
+    }
+
+    function renderPG() {
+      const wrap = document.getElementById("sec-pg");
+      let html = `
+        <div class="section-head bg-pg">
+          <h2>BAGIAN I. PILIHAN GANDA (30 SOAL)</h2>
+          <p>Pilihlah satu jawaban yang paling tepat (A, B, C, atau D)!</p>
+        </div>`;
+      DATA.pgQuestions.forEach((q) => {
+        const chosen = state.pg[q.no] || "";
+        const isHots = q.level.includes("HOTS");
+        html += `
+          <article class="q-card" id="card-pg-${q.no}">
+            <div class="q-meta">
+              <span class="q-num">No. ${q.no}</span>
+              <span class="badge-bab">${q.bab}</span>
+              ${isHots ? '<span class="badge-hots">HOTS</span>' : ''}
+            </div>
+            ${q.svgId && SVGS[q.svgId] ? `<div class="svg-wrap">${SVGS[q.svgId]}</div>` : ''}
+            ${q.stimulus ? `<div class="stimulus-box">${escapeHtml(q.stimulus).replace(/\n/g, '<br>')}</div>` : ''}
+            <div class="q-text">${escapeHtml(q.q)}</div>
+            <div class="options-list">
+              ${["A","B","C","D"].map((k) => `
+                <label class="opt-label ${chosen === k ? 'selected' : ''}" data-pg="${q.no}" data-opt="${k}">
+                  <input type="radio" name="pg-${q.no}" value="${k}" ${chosen === k ? 'checked' : ''} />
+                  <span class="opt-key">${k}.</span>
+                  <span>${escapeHtml(q.options[k])}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="feedback" id="fb-pg-${q.no}"></div>
+          </article>`;
+      });
+      wrap.innerHTML = html;
+
+      wrap.querySelectorAll("input[type='radio']").forEach((inp) => {
+        inp.addEventListener("change", (e) => {
+          const no = e.target.name.replace("pg-", "");
+          state.pg[no] = e.target.value;
+          const card = document.getElementById("card-pg-" + no);
+          card.querySelectorAll(".opt-label").forEach((lbl) => lbl.classList.remove("selected"));
+          e.target.closest(".opt-label").classList.add("selected");
+          saveState();
+        });
+      });
+    }
+
+    function renderIsian() {
+      const wrap = document.getElementById("sec-isian");
+      let html = `
+        <div class="section-head bg-isian">
+          <h2>BAGIAN II. ISIAN SINGKAT (10 SOAL)</h2>
+          <p>Ketikkan jawaban yang singkat, tepat, dan jelas pada kolom yang tersedia!</p>
+        </div>`;
+      DATA.isianQuestions.forEach((q) => {
+        const val = state.isian[q.no] || "";
+        html += `
+          <article class="q-card" id="card-isian-${q.no}">
+            <div class="q-meta">
+              <span class="q-num">No. ${q.no}</span>
+              <span class="badge-bab">${q.bab}</span>
+            </div>
+            <div class="q-text">${escapeHtml(q.q)}</div>
+            <input type="text" class="isian-input" data-isian="${q.no}" value="${escapeHtml(val)}" placeholder="Ketik jawaban singkatmu di sini..." />
+            <div class="feedback" id="fb-isian-${q.no}"></div>
+          </article>`;
+      });
+      wrap.innerHTML = html;
+      wrap.querySelectorAll(".isian-input").forEach((inp) => {
+        inp.addEventListener("input", (e) => {
+          state.isian[e.target.dataset.isian] = e.target.value;
+          saveState();
+        });
+      });
+    }
+
+    function renderEsai() {
+      const wrap = document.getElementById("sec-esai");
+      let html = `
+        <div class="section-head bg-esai">
+          <h2>BAGIAN III. ESAI / URAIAN (5 SOAL)</h2>
+          <p>Tuliskan jawaban uraian secara lengkap. Pedoman kunci akan tampil saat kamu menekan Periksa Jawaban.</p>
+        </div>`;
+      DATA.esaiQuestions.forEach((q) => {
+        const val = state.esai[q.no] || "";
+        html += `
+          <article class="q-card" id="card-esai-${q.no}">
+            <div class="q-meta">
+              <span class="q-num">No. ${q.no}</span>
+              <span class="badge-bab">${q.bab}</span>
+            </div>
+            <div class="q-text">${escapeHtml(q.q)}</div>
+            <textarea class="essay-area" data-esai="${q.no}" placeholder="Tulis jawaban uraianmu dengan lengkap...">${escapeHtml(val)}</textarea>
+            <div class="feedback" id="fb-esai-${q.no}"></div>
+          </article>`;
+      });
+      wrap.innerHTML = html;
+      wrap.querySelectorAll(".essay-area").forEach((ta) => {
+        ta.addEventListener("input", (e) => {
+          state.esai[e.target.dataset.esai] = e.target.value;
+          saveState();
+        });
+      });
+    }
+
+    function renderAKM() {
+      const wrap = document.getElementById("sec-akm");
+      let html = `
+        <div class="section-head bg-akm">
+          <h2>BAGIAN IV. SOAL TIPE AKM (4 STIMULUS — 12 BUTIR)</h2>
+          <p>Melatih literasi bacaan &amp; infografik dalam format PG, PG Kompleks (multi-pilih), Tabel Benar/Salah, Menjodohkan, dan Uraian.</p>
+        </div>`;
+
+      DATA.akmStimuli.forEach((stim, idx) => {
+        html += `
+          <div class="card" style="border-top: 4px solid #7c3aed;">
+            <div class="q-meta">
+              <span class="badge-akm">Stimulus ${idx + 1} • ${stim.bab}</span>
+              <span class="badge-bab">${stim.tipeStimulus}</span>
+            </div>
+            <h3 style="color:#4c1d95; margin-bottom:0.65rem;">${escapeHtml(stim.judul)}</h3>
+            <div class="stimulus-box purple">
+              ${stim.teks.map((t) => `<p>${escapeHtml(t)}</p>`).join("")}
+              <div class="stimulus-source">Sumber: ${escapeHtml(stim.sumber)}</div>
+            </div>
+            <div class="infografik-grid">
+              ${stim.infografikStats.map((st) => `
+                <div class="info-stat">
+                  <div class="info-stat-lbl">${escapeHtml(st.label)}</div>
+                  <div class="info-stat-val">${escapeHtml(st.val)}</div>
+                </div>
+              `).join("")}
+            </div>`;
+
+        stim.questions.forEach((qItem) => {
+          html += `
+            <article class="q-card" id="card-${qItem.id}" style="margin-top:0.85rem;">
+              <div class="q-meta">
+                <span class="q-num" style="background:#ede9fe;color:#5b21b6;">${qItem.no}</span>
+                <span class="badge-akm">Format: ${qItem.jenis === 'PGK' ? 'PG Kompleks' : qItem.jenis === 'BS' ? 'Benar / Salah' : qItem.jenis}</span>
+              </div>
+              <div class="q-text">${escapeHtml(qItem.q)}</div>`;
+
+          if (qItem.jenis === "PG") {
+            const chosen = state.akm[qItem.id] || "";
+            html += `<div class="options-list">` + ["A","B","C","D"].map((k) => `
+              <label class="opt-label ${chosen === k ? 'selected' : ''}">
+                <input type="radio" name="akm-${qItem.id}" value="${k}" ${chosen === k ? 'checked' : ''} />
+                <span class="opt-key">${k}.</span>
+                <span>${escapeHtml(qItem.options[k])}</span>
+              </label>`).join("") + `</div>`;
+          } else if (qItem.jenis === "PGK") {
+            const chosenArr = Array.isArray(state.akm[qItem.id]) ? state.akm[qItem.id] : [];
+            html += `<div class="options-list">` + qItem.options.map((opt) => `
+              <label class="opt-label ${chosenArr.includes(opt.id) ? 'selected' : ''}">
+                <input type="checkbox" data-akm-pgk="${qItem.id}" value="${opt.id}" ${chosenArr.includes(opt.id) ? 'checked' : ''} />
+                <span class="opt-key">${opt.id}.</span>
+                <span>${escapeHtml(opt.text)}</span>
+              </label>`).join("") + `</div>`;
+          } else if (qItem.jenis === "BS") {
+            const bsMap = state.akm[qItem.id] || {};
+            html += `
+              <table class="akm-table">
+                <thead><tr><th>Pernyataan</th><th class="center">Benar</th><th class="center">Salah</th></tr></thead>
+                <tbody>
+                  ${qItem.rows.map((r) => `
+                    <tr>
+                      <td><strong>${r.code}.</strong> ${escapeHtml(r.text)}</td>
+                      <td class="center"><input type="radio" name="bs-${qItem.id}-${r.code}" value="Benar" ${bsMap[r.code] === 'Benar' ? 'checked' : ''} /></td>
+                      <td class="center"><input type="radio" name="bs-${qItem.id}-${r.code}" value="Salah" ${bsMap[r.code] === 'Salah' ? 'checked' : ''} /></td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>`;
+          } else if (qItem.jenis === "MENJODOHKAN") {
+            const mMap = state.akm[qItem.id] || {};
+            html += `
+              <table class="akm-table">
+                <thead><tr><th style="width:48%;">Pernyataan / Keterangan</th><th>Pilih Pasangan yang Tepat</th></tr></thead>
+                <tbody>
+                  ${qItem.leftItems.map((left) => `
+                    <tr>
+                      <td><strong>${left.id}.</strong> ${escapeHtml(left.text)}</td>
+                      <td>
+                        <select class="match-select" data-akm-match="${qItem.id}" data-left="${left.id}">
+                          <option value="">-- Pilih Jawaban --</option>
+                          ${qItem.rightOptions.map((ro) => `
+                            <option value="${ro.id}" ${mMap[left.id] === ro.id ? 'selected' : ''}>${ro.id}. ${escapeHtml(ro.text)}</option>
+                          `).join("")}
+                        </select>
+                      </td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>`;
+          } else if (qItem.jenis === "URAIAN") {
+            const txt = state.akm[qItem.id] || "";
+            html += `<textarea class="essay-area" data-akm-text="${qItem.id}" placeholder="Tuliskan alasan dan penjelasanmu berdasarkan teks/infografik...">${escapeHtml(txt)}</textarea>`;
+          }
+
+          html += `<div class="feedback" id="fb-${qItem.id}"></div></article>`;
+        });
+        html += `</div>`;
+      });
+
+      wrap.innerHTML = html;
+
+      // Listeners AKM
+      wrap.querySelectorAll("input[name^='akm-']").forEach((r) => {
+        r.addEventListener("change", (e) => {
+          const id = e.target.name.replace("akm-", "");
+          state.akm[id] = e.target.value;
+          const card = document.getElementById("card-" + id);
+          card.querySelectorAll(".opt-label").forEach((l) => l.classList.remove("selected"));
+          e.target.closest(".opt-label").classList.add("selected");
+          saveState();
+        });
+      });
+      wrap.querySelectorAll("input[data-akm-pgk]").forEach((cb) => {
+        cb.addEventListener("change", (e) => {
+          const id = e.target.dataset.akmPgk;
+          const card = document.getElementById("card-" + id);
+          const vals = Array.from(card.querySelectorAll("input[data-akm-pgk]:checked")).map((c) => c.value);
+          state.akm[id] = vals;
+          e.target.closest(".opt-label").classList.toggle("selected", e.target.checked);
+          saveState();
+        });
+      });
+      wrap.querySelectorAll("input[name^='bs-']").forEach((r) => {
+        r.addEventListener("change", (e) => {
+          const parts = e.target.name.split("-"); // bs, AKM, 1B, a
+          const qid = parts[1] + "-" + parts[2];
+          const code = parts[3];
+          if (!state.akm[qid] || typeof state.akm[qid] !== "object") state.akm[qid] = {};
+          state.akm[qid][code] = e.target.value;
+          saveState();
+        });
+      });
+      wrap.querySelectorAll("select[data-akm-match]").forEach((sel) => {
+        sel.addEventListener("change", (e) => {
+          const qid = e.target.dataset.akmMatch;
+          const left = e.target.dataset.left;
+          if (!state.akm[qid] || typeof state.akm[qid] !== "object") state.akm[qid] = {};
+          state.akm[qid][left] = e.target.value;
+          saveState();
+        });
+      });
+      wrap.querySelectorAll("textarea[data-akm-text]").forEach((ta) => {
+        ta.addEventListener("input", (e) => {
+          state.akm[e.target.dataset.akmText] = e.target.value;
+          saveState();
+        });
+      });
+    }
+
+    function renderHOTS() {
+      const wrap = document.getElementById("sec-hots");
+      let html = `
+        <div class="section-head bg-hots">
+          <h2>BAGIAN V. SOAL HOTS (5 STUDI KASUS ANALITIS C4–C6)</h2>
+          <p>Uji kemampuan berpikir kritis, menganalisis dampak, mengevaluasi, dan merancang solusi nyata!</p>
+        </div>`;
+      DATA.hotsQuestions.forEach((h, idx) => {
+        html += `
+          <article class="q-card" id="card-hots-${idx}">
+            <div class="q-meta">
+              <span class="q-num" style="background:#fee2e2;color:#991b1b;">${h.no}</span>
+              <span class="badge-bab">${h.bab}</span>
+              <span class="badge-hots">${h.level}</span>
+            </div>
+            <h3 style="color:#7f1d1d; margin-bottom:0.6rem;">${escapeHtml(h.judul)}</h3>
+            ${h.svgId && SVGS[h.svgId] ? `<div class="svg-wrap">${SVGS[h.svgId]}</div>` : ''}
+            <div class="stimulus-box crimson">${escapeHtml(h.stimulus).replace(/\n/g, '<br>')}</div>
+            ${h.subQuestions.map((sq) => {
+              const key = idx + "_" + sq.code;
+              const val = state.hots[key] || "";
+              return `
+                <div class="sub-q">
+                  <div class="sub-q-title">${sq.code}. ${escapeHtml(sq.text)}</div>
+                  <textarea class="essay-area" data-hots="${key}" placeholder="Tuliskan analisis dan pendapatmu untuk poin ${sq.code}...">${escapeHtml(val)}</textarea>
+                </div>`;
+            }).join("")}
+            <div class="feedback" id="fb-hots-${idx}"></div>
+          </article>`;
+      });
+      wrap.innerHTML = html;
+      wrap.querySelectorAll("textarea[data-hots]").forEach((ta) => {
+        ta.addEventListener("input", (e) => {
+          state.hots[e.target.dataset.hots] = e.target.value;
+          saveState();
+        });
+      });
+    }
+
+    function renderKisi() {
+      const wrap = document.getElementById("sec-kisi");
+      if (!teacherUnlocked) {
+        wrap.innerHTML = `
+          <div class="section-head bg-kisi">
+            <h2>KISI-KISI &amp; KUNCI JAWABAN GURU</h2>
+            <p>Halaman ini disembunyikan secara default agar siswa dapat berlatih dengan jujur.</p>
+          </div>
+          <div class="lock-box">
+            <div style="font-size:2.4rem;margin-bottom:0.5rem;">🔒</div>
+            <h3 style="margin-bottom:0.4rem;">Khusus Guru &amp; Orang Tua</h3>
+            <p style="color:#64748b; max-width:500px; margin:0 auto 1rem;">
+              Klik tombol di bawah jika kamu sudah selesai berlatih atau ingin memeriksa pemetaan kisi-kisi serta seluruh kunci jawaban.
+            </p>
+            <button class="btn btn-primary" id="btn-unlock-kisi">👁️ Tampilkan Kisi-Kisi &amp; Kunci Jawaban</button>
+          </div>`;
+        document.getElementById("btn-unlock-kisi").addEventListener("click", () => {
+          teacherUnlocked = true;
+          renderKisi();
+        });
+        return;
+      }
+
+      let html = `
+        <div class="section-head bg-kisi">
+          <h2>KISI-KISI &amp; KUNCI JAWABAN LENGKAP</h2>
+          <p>Sesuai Kisi-Kisi SAS Ganjil IPAS Kelas V SD Terpadu Al-Fikri Ngabang TP 2026/2027.</p>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.8rem;">
+            <h3>1. Tabel Pemetaan Kisi-Kisi Soal</h3>
+            <button class="btn btn-outline" id="btn-lock-kisi">🔒 Sembunyikan Kembali</button>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="kisi-table">
+              <thead><tr><th>No</th><th>Materi Bab</th><th>Hal.</th><th>Indikator Soal</th><th>Sebaran Soal</th></tr></thead>
+              <tbody>
+                ${DATA.kisiKisiTable.map((r) => `
+                  <tr>
+                    <td><strong>${r.no}</strong></td>
+                    <td>${escapeHtml(r.bab)}</td>
+                    <td>${escapeHtml(r.hal)}</td>
+                    <td>${escapeHtml(r.indikator)}</td>
+                    <td><strong>${escapeHtml(r.sebaran)}</strong></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:0.75rem;">2. Kunci Jawaban Paket Utama (30 PG &amp; 10 Isian)</h3>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:0.45rem;margin-bottom:1rem;">
+            ${DATA.pgQuestions.map((q) => `
+              <div style="background:#f8fafc;border:1px solid #e2e8f0;padding:0.4rem 0.65rem;border-radius:8px;font-size:0.86rem;">
+                <strong>PG ${q.no}:</strong> <span style="color:#1d4ed8;font-weight:800;">${q.answer}</span> (${q.bab})
+              </div>
+            `).join("")}
+          </div>
+          <h4 style="margin:0.8rem 0 0.4rem;">Kunci Isian Singkat (31–40):</h4>
+          <ul style="padding-left:1.2rem;font-size:0.9rem;">
+            ${DATA.isianQuestions.map((i) => `<li><strong>No. ${i.no}:</strong> ${escapeHtml(i.answer)}</li>`).join("")}
+          </ul>
+          <h4 style="margin:0.9rem 0 0.4rem;">Pedoman Kunci Esai (41–45):</h4>
+          <ul style="padding-left:1.2rem;font-size:0.88rem;">
+            ${DATA.esaiQuestions.map((e) => `<li style="margin-bottom:0.45rem;"><strong>No. ${e.no}:</strong> ${escapeHtml(e.kunci).replace(/\n/g, '<br>')}</li>`).join("")}
+          </ul>
+        </div>`;
+      wrap.innerHTML = html;
+      document.getElementById("btn-lock-kisi").addEventListener("click", () => {
+        teacherUnlocked = false;
+        renderKisi();
+      });
+    }
+
+    function updateProgress() {
+      let answered = 0;
+      const totalObj = 30 + 10 + 5 + 8 + 5; // 30 PG + 10 Isian + 5 Esai + 8 AKM obj + 5 HOTS cases (approx)
+      // More precise count: 30 PG + 10 Isian + 5 Esai + 12 AKM + 5 HOTS = 62 items
+      const total = 62;
+      DATA.pgQuestions.forEach((q) => { if (state.pg[q.no]) answered++; });
+      DATA.isianQuestions.forEach((q) => { if ((state.isian[q.no] || "").trim()) answered++; });
+      DATA.esaiQuestions.forEach((q) => { if ((state.esai[q.no] || "").trim()) answered++; });
+      DATA.akmStimuli.forEach((st) => st.questions.forEach((q) => {
+        const val = state.akm[q.id];
+        if (q.jenis === "PG" && val) answered++;
+        else if (q.jenis === "PGK" && Array.isArray(val) && val.length > 0) answered++;
+        else if (q.jenis === "BS" && val && Object.keys(val).length === q.rows.length) answered++;
+        else if (q.jenis === "MENJODOHKAN" && val && Object.values(val).filter(Boolean).length === q.leftItems.length) answered++;
+        else if (q.jenis === "URAIAN" && typeof val === "string" && val.trim()) answered++;
+      }));
+      DATA.hotsQuestions.forEach((h, idx) => {
+        const hasAny = h.subQuestions.some((sq) => (state.hots[idx + "_" + sq.code] || "").trim());
+        if (hasAny) answered++;
+      });
+
+      document.getElementById("progress-label").textContent = `Terjawab: ${answered} / ${total}`;
+      const pct = Math.round((answered / total) * 100);
+      document.getElementById("top-progress-fill").style.width = pct + "%";
+    }
+
+    function checkAll() {
+      let pgScore = 0;
+      let isianScore = 0;
+      let akmObjScore = 0;
+
+      // 1. PG
+      DATA.pgQuestions.forEach((q) => {
+        const card = document.getElementById("card-pg-" + q.no);
+        const fb = document.getElementById("fb-pg-" + q.no);
+        const chosen = state.pg[q.no];
+        card.classList.remove("is-correct", "is-wrong");
+        card.querySelectorAll(".opt-label").forEach((lbl) => {
+          lbl.classList.remove("correct-opt", "wrong-opt");
+          const opt = lbl.dataset.opt;
+          if (opt === q.answer) lbl.classList.add("correct-opt");
+          else if (chosen === opt && opt !== q.answer) lbl.classList.add("wrong-opt");
+        });
+        if (chosen === q.answer) {
+          pgScore++;
+          card.classList.add("is-correct");
+          fb.className = "feedback show ok";
+          fb.innerHTML = `✅ <strong>Benar!</strong> ${escapeHtml(q.pembahasan)}`;
+        } else {
+          card.classList.add("is-wrong");
+          fb.className = "feedback show bad";
+          fb.innerHTML = `❌ <strong>${chosen ? 'Kurang tepat (Jawabanmu: ' + chosen + ')' : 'Belum dijawab'}.</strong> Kunci: <strong>${q.answer}</strong>. ${escapeHtml(q.pembahasan)}`;
+        }
+      });
+
+      // 2. Isian
+      DATA.isianQuestions.forEach((q) => {
+        const card = document.getElementById("card-isian-" + q.no);
+        const fb = document.getElementById("fb-isian-" + q.no);
+        const userAns = normalizeText(state.isian[q.no]);
+        const ok = q.acceptedAnswers.some((acc) => normalizeText(acc) === userAns);
+        card.classList.remove("is-correct", "is-wrong");
+        if (ok) {
+          isianScore++;
+          card.classList.add("is-correct");
+          fb.className = "feedback show ok";
+          fb.innerHTML = `✅ <strong>Benar!</strong> Jawaban: <strong>${escapeHtml(q.answer)}</strong>. ${escapeHtml(q.pembahasan)}`;
+        } else {
+          card.classList.add("is-wrong");
+          fb.className = "feedback show bad";
+          fb.innerHTML = `❌ <strong>${userAns ? 'Belum sesuai' : 'Belum diisi'}.</strong> Kunci: <strong>${escapeHtml(q.answer)}</strong>. ${escapeHtml(q.pembahasan)}`;
+        }
+      });
+
+      // 3. Esai
+      DATA.esaiQuestions.forEach((q) => {
+        const fb = document.getElementById("fb-esai-" + q.no);
+        fb.className = "feedback show guide";
+        fb.innerHTML = `📘 <strong>Pedoman Jawaban Esai (Skor Maks ${q.skorMax}):</strong><br>${escapeHtml(q.kunci).replace(/\n/g, '<br>')}`;
+      });
+
+      // 4. AKM
+      DATA.akmStimuli.forEach((st) => st.questions.forEach((q) => {
+        const card = document.getElementById("card-" + q.id);
+        const fb = document.getElementById("fb-" + q.id);
+        card.classList.remove("is-correct", "is-wrong");
+        const val = state.akm[q.id];
+
+        if (q.jenis === "PG") {
+          if (val === q.answer) {
+            akmObjScore++;
+            card.classList.add("is-correct");
+            fb.className = "feedback show ok";
+            fb.innerHTML = `✅ <strong>Benar!</strong> ${escapeHtml(q.pembahasan)}`;
+          } else {
+            card.classList.add("is-wrong");
+            fb.className = "feedback show bad";
+            fb.innerHTML = `❌ <strong>Belum tepat.</strong> Kunci: <strong>${q.answer}</strong>. ${escapeHtml(q.pembahasan)}`;
+          }
+        } else if (q.jenis === "PGK") {
+          const chosen = Array.isArray(val) ? [...val].sort() : [];
+          const ans = [...q.answers].sort();
+          const exact = chosen.length === ans.length && chosen.every((v, i) => v === ans[i]);
+          if (exact) {
+            akmObjScore++;
+            card.classList.add("is-correct");
+            fb.className = "feedback show ok";
+            fb.innerHTML = `✅ <strong>Tepat Semua!</strong> Pilihan benar: <strong>${ans.join(', ')}</strong>. ${escapeHtml(q.pembahasan)}`;
+          } else {
+            card.classList.add("is-wrong");
+            fb.className = "feedback show bad";
+            fb.innerHTML = `❌ <strong>Belum lengkap/tepat.</strong> Semua pilihan benar adalah: <strong>${ans.join(', ')}</strong>. ${escapeHtml(q.pembahasan)}`;
+          }
+        } else if (q.jenis === "BS") {
+          const bsMap = val || {};
+          const allRight = q.rows.every((r) => bsMap[r.code] === r.answer);
+          const detail = q.rows.map((r) => `${r.code}=${r.answer}`).join(" | ");
+          if (allRight) {
+            akmObjScore++;
+            card.classList.add("is-correct");
+            fb.className = "feedback show ok";
+            fb.innerHTML = `✅ <strong>Benar Semua!</strong> (${detail}). ${escapeHtml(q.pembahasan)}`;
+          } else {
+            card.classList.add("is-wrong");
+            fb.className = "feedback show bad";
+            fb.innerHTML = `❌ <strong>Periksa kembali pernyataan.</strong> Kunci: <strong>${detail}</strong>. ${escapeHtml(q.pembahasan)}`;
+          }
+        } else if (q.jenis === "MENJODOHKAN") {
+          const mMap = val || {};
+          const allRight = q.leftItems.every((l) => mMap[l.id] === q.answerMap[l.id]);
+          const detail = Object.entries(q.answerMap).map(([k, v]) => `${k}→${v}`).join(", ");
+          if (allRight) {
+            akmObjScore++;
+            card.classList.add("is-correct");
+            fb.className = "feedback show ok";
+            fb.innerHTML = `✅ <strong>Semua Pasangan Tepat!</strong> (${detail}). ${escapeHtml(q.pembahasan)}`;
+          } else {
+            card.classList.add("is-wrong");
+            fb.className = "feedback show bad";
+            fb.innerHTML = `❌ <strong>Pasangan belum tepat semua.</strong> Kunci: <strong>${detail}</strong>. ${escapeHtml(q.pembahasan)}`;
+          }
+        } else if (q.jenis === "URAIAN") {
+          fb.className = "feedback show guide";
+          fb.innerHTML = `📘 <strong>Pedoman Jawaban AKM:</strong><br>${escapeHtml(q.kunci)}`;
+        }
+      }));
+
+      // 5. HOTS
+      DATA.hotsQuestions.forEach((h, idx) => {
+        const fb = document.getElementById("fb-hots-" + idx);
+        fb.className = "feedback show guide";
+        fb.innerHTML = `🚀 <strong>Pedoman Analisis HOTS:</strong><br>${escapeHtml(h.kunci).replace(/\n/g, '<br>')}`;
+      });
+
+      // Hitung Skor Utama Objektif: PG (30x1=30) + Isian (10x2=20) = 50 poin -> skala 100
+      const rawObj = pgScore + (isianScore * 2);
+      const pctObj = Math.round((rawObj / 50) * 100);
+      document.getElementById("score-pg").textContent = `${pgScore} / 30`;
+      document.getElementById("score-isian").textContent = `${isianScore} / 10`;
+      document.getElementById("score-utama").textContent = `${pctObj} / 100`;
+      document.getElementById("score-akm").textContent = `${akmObjScore} / 8`;
+
+      const nm = (state.name || "Siswa Hebat").trim();
+      document.getElementById("score-greeting").textContent = `Hasil sementara untuk ${nm} (${state.cls || 'V'}): Skor objektif PG & Isian = ${rawObj}/50 (${pctObj}%).`;
+
+      const panel = document.getElementById("score-panel");
+      panel.classList.add("visible");
+      panel.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.dataset.tab;
+        const sections = ["pg", "isian", "esai", "akm", "hots", "kisi"];
+        sections.forEach((s) => {
+          const el = document.getElementById("sec-" + s);
+          if (target === "all") el.classList.toggle("hidden", s === "kisi");
+          else el.classList.toggle("hidden", s !== target);
+        });
+      });
+    });
+
+    // Identity inputs
+    document.getElementById("student-name").addEventListener("input", (e) => { state.name = e.target.value; saveState(); });
+    document.getElementById("student-class").addEventListener("input", (e) => { state.cls = e.target.value; saveState(); });
+    document.getElementById("student-absen").addEventListener("input", (e) => { state.absen = e.target.value; saveState(); });
+
+    document.getElementById("btn-check-all").addEventListener("click", checkAll);
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      if (!confirm("Hapus semua jawaban dan mulai ulang latihan?")) return;
+      state = { pg: {}, isian: {}, esai: {}, akm: {}, hots: {}, name: state.name, cls: state.cls, absen: state.absen };
+      saveState();
+      document.getElementById("score-panel").classList.remove("visible");
+      renderAll();
+    });
+
+    // Timer 60 Menit
+    function updateTimerUI() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+      const s = String(timerSeconds % 60).padStart(2, "0");
+      document.getElementById("timer-display").textContent = `${m}:${s}`;
+    }
+    document.getElementById("timer-toggle").addEventListener("click", () => {
+      const btn = document.getElementById("timer-toggle");
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = "Lanjut";
+      } else {
+        btn.textContent = "Jeda";
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            updateTimerUI();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.textContent = "Selesai";
+            alert("Waktu 60 menit telah habis! Silakan klik 'Periksa Semua Jawaban'.");
+          }
+        }, 1000);
+      }
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
